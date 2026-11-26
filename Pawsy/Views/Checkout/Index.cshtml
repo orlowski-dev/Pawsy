@@ -1,0 +1,104 @@
+@{
+    ViewData["Title"] = "Finalizacja zamówienia";
+}
+<section class="checkout-page" id="checkout-page">
+  <div class="checkout-shell">
+    <p class="checkout-breadcrumb"><a asp-controller="Cart" asp-action="Index">Koszyk</a> / Finalizacja zamówienia</p>
+    <div class="checkout-intro">
+      <h1>Finalizacja zamówienia</h1>
+      <p>Uzupełnij dane i sprawdź podsumowanie swojego zamówienia.</p>
+    </div>
+
+    <div id="checkout-empty" class="checkout-empty" hidden>
+      <h2>Twój koszyk jest pusty</h2>
+      <p>Wybierz produkty, aby przejść do finalizacji.</p>
+      <a class="checkout-button checkout-button--primary" asp-controller="Product" asp-action="Index">Przeglądaj produkty</a>
+    </div>
+
+    <div class="checkout-grid" id="checkout-content" hidden>
+      <form id="checkout-form" class="checkout-form" novalidate>
+        <section class="checkout-panel">
+          <div class="checkout-panel-head"><span class="checkout-section-number">01</span><h2>Dane kontaktowe</h2></div>
+          <div class="checkout-fields checkout-fields--two">
+            <label class="checkout-field">Imię
+              <input name="firstName" autocomplete="given-name" required maxlength="80" placeholder="Imię" />
+              <small class="checkout-error" data-error-for="firstName"></small>
+            </label>
+            <label class="checkout-field">Nazwisko
+              <input name="lastName" autocomplete="family-name" required maxlength="100" placeholder="Nazwisko" />
+              <small class="checkout-error" data-error-for="lastName"></small>
+            </label>
+            <label class="checkout-field">E-mail
+              <input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="adres@email.pl" />
+              <small class="checkout-error" data-error-for="email"></small>
+            </label>
+            <label class="checkout-field">Telefon
+              <input type="tel" name="phone" autocomplete="tel" required maxlength="20" placeholder="123 456 789" />
+              <small class="checkout-error" data-error-for="phone"></small>
+            </label>
+          </div>
+        </section>
+
+        <section class="checkout-panel" id="checkout-address-panel">
+          <div class="checkout-panel-head"><span class="checkout-section-number">02</span><h2>Adres dostawy</h2></div>
+          <div class="checkout-fields checkout-fields--two">
+            <label class="checkout-field checkout-field--full">Ulica i numer domu / lokalu
+              <input name="street" autocomplete="street-address" required maxlength="140" placeholder="ul. Przykładowa 12/3" />
+              <small class="checkout-error" data-error-for="street"></small>
+            </label>
+            <label class="checkout-field">Kod pocztowy
+              <input name="postalCode" autocomplete="postal-code" inputmode="numeric" required maxlength="6" placeholder="00-000" />
+              <small class="checkout-error" data-error-for="postalCode"></small>
+            </label>
+            <label class="checkout-field">Miejscowość
+              <input name="city" autocomplete="address-level2" required maxlength="100" placeholder="Warszawa" />
+              <small class="checkout-error" data-error-for="city"></small>
+            </label>
+          </div>
+        </section>
+
+        <section class="checkout-panel">
+          <div class="checkout-panel-head"><span class="checkout-section-number">03</span><h2>Dostawa i płatność</h2></div>
+          <fieldset class="checkout-option-group">
+            <legend>Sposób dostawy</legend>
+            <label class="checkout-option">
+              <input type="radio" name="delivery" value="courier" checked />
+              <span><strong>Przesyłka kurierska</strong><small>Dostawa pod wskazany adres · 15,99 zł</small></span>
+            </label>
+            <label class="checkout-option">
+              <input type="radio" name="delivery" value="pickup" />
+              <span><strong>Odbiór osobisty</strong><small>Odbiór w sklepie · bezpłatnie</small></span>
+            </label>
+          </fieldset>
+          <fieldset class="checkout-option-group">
+            <legend>Metoda płatności</legend>
+            <label class="checkout-option">
+              <input type="radio" name="payment" value="on-delivery" checked />
+              <span><strong>Płatność przy odbiorze</strong><small>Kurierowi lub w sklepie, zależnie od sposobu dostawy</small></span>
+            </label>
+          </fieldset>
+          <label class="checkout-field checkout-note-field">Uwagi do zamówienia <span class="checkout-optional">(opcjonalnie)</span>
+            <textarea name="note" maxlength="500" rows="3" placeholder="Np. informacje dotyczące dostawy"></textarea>
+          </label>
+        </section>
+
+        <label class="checkout-consent">
+          <input type="checkbox" name="confirmedData" required />
+          <span>Potwierdzam poprawność podanych danych i zapoznałem(-am) się z podsumowaniem zamówienia.</span>
+        </label>
+        <small id="checkout-consent-error" class="checkout-error" role="alert"></small>
+        <p class="checkout-form-message" id="checkout-form-message" role="alert" hidden></p>
+        <button class="checkout-button checkout-button--primary checkout-submit" type="submit">Złóż zamówienie <span aria-hidden="true">→</span></button>
+        <a class="checkout-back" asp-controller="Cart" asp-action="Index">‹ Wróć do koszyka</a>
+      </form>
+
+      <aside class="checkout-summary checkout-panel" aria-label="Podsumowanie koszyka">
+        <h2>Twoje zamówienie</h2>
+        <div id="checkout-items" class="checkout-order-items"></div>
+        <div class="checkout-summary-row"><span>Produkty (<span id="checkout-count">0</span> szt.)</span><strong id="checkout-subtotal">0,00 zł</strong></div>
+        <div class="checkout-summary-row"><span>Dostawa</span><strong id="checkout-delivery-cost">15,99 zł</strong></div>
+        <div class="checkout-summary-row checkout-summary-total"><strong>Do zapłaty</strong><strong id="checkout-total">0,00 zł</strong></div>
+      </aside>
+    </div>
+  </div>
+</section>

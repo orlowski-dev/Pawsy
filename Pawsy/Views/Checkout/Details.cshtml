@@ -1,0 +1,33 @@
+@{
+    ViewData["Title"] = "Szczegóły zamówienia";
+}
+<section class="checkout-page" id="order-details-page">
+  <div class="checkout-shell">
+    <p class="checkout-breadcrumb"><a asp-controller="Checkout" asp-action="Confirmation">Potwierdzenie</a> / Szczegóły zamówienia</p>
+    <div class="checkout-intro"><h1>Szczegóły zamówienia</h1><p>Informacje o Twoim zamówieniu.</p></div>
+    <div id="details-content" class="checkout-grid" hidden>
+      <section class="checkout-panel">
+        <h2 id="details-number">Zamówienie</h2>
+        <dl class="checkout-details-list">
+          <div><dt>Data zamówienia</dt><dd id="details-date"></dd></div>
+          <div><dt>Odbiorca</dt><dd id="details-name"></dd></div>
+          <div><dt>E-mail</dt><dd id="details-email"></dd></div>
+          <div><dt>Telefon</dt><dd id="details-phone"></dd></div>
+          <div><dt>Sposób dostawy</dt><dd id="details-delivery"></dd></div>
+          <div><dt>Adres dostawy</dt><dd id="details-address"></dd></div>
+          <div><dt>Metoda płatności</dt><dd id="details-payment"></dd></div>
+          <div id="details-note-row" hidden><dt>Uwagi</dt><dd id="details-note"></dd></div>
+        </dl>
+        <a asp-controller="Product" asp-action="Index" class="checkout-button checkout-button--outline">Wróć na zakupy</a>
+      </section>
+      <aside class="checkout-panel checkout-summary">
+        <h2>Produkty</h2>
+        <div id="details-items" class="checkout-order-items"></div>
+        <div class="checkout-summary-row"><span>Wartość produktów</span><strong id="details-subtotal"></strong></div>
+        <div class="checkout-summary-row"><span>Dostawa</span><strong id="details-delivery-cost"></strong></div>
+        <div class="checkout-summary-row checkout-summary-total"><strong>Do zapłaty</strong><strong id="details-total"></strong></div>
+      </aside>
+    </div>
+    <div id="details-missing" class="checkout-empty" hidden><h2>Brak szczegółów zamówienia</h2><p>Nie znaleziono zamówienia w bieżącej sesji przeglądarki.</p><a asp-controller="Cart" asp-action="Index" class="checkout-button checkout-button--primary">Przejdź do koszyka</a></div>
+  </div>
+</section>
