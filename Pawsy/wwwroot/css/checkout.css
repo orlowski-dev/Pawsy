@@ -533,26 +533,85 @@
 }
 
 /* ===== Poprawki UI: przekazany projekt Figma ===== */
-:root { --co-orange: #ffa500; }
-.checkout-option-group { min-width: 0; border: 0; padding: 0; margin: 22px 0 0; }
-.checkout-option-group legend { padding: 0; margin: 0 0 10px; font-size: 15px; font-weight: 800; }
-.checkout-option:has(input:checked) { border-color: var(--co-orange); background: #fff9ee; }
-.checkout-note-field { margin-top: 22px; }
-.checkout-summary { padding: 24px 20px; box-shadow: 0 12px 28px rgba(0,0,0,0.045); }
-.checkout-summary-row.checkout-summary-total { margin-bottom: 0; }
-.checkout-confirmation { position: relative; z-index: 1; }
-.checkout-paw-image { display: block; width: 84px; height: 84px; object-fit: contain; margin: 0 auto 26px; }
-.checkout-waves { position: relative; height: clamp(80px, 14vw, 160px); width: 100%; flex-shrink: 0; background: url('/images/checkout/orange-waves.png') center bottom / 100% 100% no-repeat; }
-.checkout-waves span { display: none; }
-.checkout-page--confirmation { min-height: calc(100vh - 90px); }
-.checkout-confirmation-stats { background: #fff; }
-.checkout-panel .checkout-option-group:first-of-type { margin-top: 0; }
+:root {
+  --co-orange: #ffa500;
+}
+.checkout-option-group {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 22px 0 0;
+}
+.checkout-option-group legend {
+  padding: 0;
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 800;
+}
+.checkout-option:has(input:checked) {
+  border-color: var(--co-orange);
+  background: #fff9ee;
+}
+.checkout-note-field {
+  margin-top: 22px;
+}
+.checkout-summary {
+  padding: 24px 20px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.045);
+}
+.checkout-summary-row.checkout-summary-total {
+  margin-bottom: 0;
+}
+.checkout-confirmation {
+  position: relative;
+  z-index: 1;
+}
+.checkout-paw-image {
+  display: block;
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  margin: 0 auto 26px;
+}
+.checkout-waves {
+  position: relative;
+  height: clamp(80px, 14vw, 160px);
+  width: 100%;
+  flex-shrink: 0;
+  background: url("/images/checkout/orange-waves.png") center bottom / 100% 100%
+    no-repeat;
+}
+.checkout-waves span {
+  display: none;
+}
+.checkout-page--confirmation {
+  min-height: calc(100vh - 90px);
+}
+.checkout-confirmation-stats {
+  background: #fff;
+}
+.checkout-panel .checkout-option-group:first-of-type {
+  margin-top: 0;
+}
 @media (min-width: 960px) {
-  .checkout-grid { grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.9fr); align-items: start; }
-  .checkout-grid > .checkout-summary { display: block; position: sticky; top: 24px; }
+  .checkout-grid {
+    grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.9fr);
+    align-items: start;
+  }
+  .checkout-grid > .checkout-summary {
+    display: block;
+    position: sticky;
+    top: 24px;
+  }
 }
 @media (max-width: 639px) {
-  .checkout-confirmation { padding: 48px 20px 55px; }
-  .checkout-confirmation-stats { margin-top: 55px; }
-  .checkout-summary { margin-top: 0; }
+  .checkout-confirmation {
+    padding: 48px 20px 55px;
+  }
+  .checkout-confirmation-stats {
+    margin-top: 55px;
+  }
+  .checkout-summary {
+    margin-top: 0;
+  }
 }
