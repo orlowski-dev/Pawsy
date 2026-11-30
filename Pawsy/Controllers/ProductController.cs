@@ -23,4 +23,21 @@ public class ProductController : Controller
 
         return View(model: products);
     }
+
+    // GET: /Product/Details/{id}
+    public async Task<IActionResult> Details(Guid id)
+    {
+        if (id == Guid.Empty)
+            return NotFound();
+
+        var product = await _context
+            .Products!.AsNoTracking()
+            .Include(p => p.Category)
+            .Include(p => p.Subcategory)
+            .FirstOrDefaultAsync(p => p.Id == id);
+
+        if (product is null)
+            return NotFound();
+        return View(product);
+    }
 }
