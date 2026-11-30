@@ -1,0 +1,174 @@
+@model Pawsy.Models.Product
+@using System.Globalization
+
+@{
+    ViewData["Title"] = Model.Name;
+    var images = Model.Images
+        .Where(path => !string.IsNullOrWhiteSpace(path))
+        .Distinct()
+        .ToList();
+    if (images.Count == 0) images.Add("/images/products/placeholder.png");
+
+    var price = Model.SalePrice ?? Model.Price;
+    var backUrl = Url.Action("Index", "Product", new { category = Model.Category.Name.ToLowerInvariant() }) ?? "/Product";
+    var description = string.IsNullOrWhiteSpace(Model.Description)
+        ? "Szczegółowy opis tego produktu zostanie wkrótce uzupełniony."
+        : Model.Description;
+}
+
+<link rel="stylesheet" href="~/css/product-details.css" asp-append-version="true" />
+
+<article id="product-details" class="pd" data-id="@Model.Id" data-name="@Model.Name"
+         data-price="@price.ToString(CultureInfo.InvariantCulture)" data-image="@images[0]">
+
+    <nav class="pd-breadcrumb" aria-label="Ścieżka nawigacji">
+        <a asp-controller="Home" asp-action="Index">Strona główna</a><span>/</span>
+        <a asp-controller="Product" asp-action="Index"
+           asp-route-category="@Model.Category.Name.ToLowerInvariant()">@Model.Category.Name</a><span>/</span>
+        <span aria-current="page">@Model.Name</span>
+    </nav>
+
+    <a class="pd-back" href="@backUrl" id="pd-back" aria-label="Wróć do katalogu">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+             aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+        </svg>
+        Wróć do produktów
+    </a>
+
+    <div class="pd-main">
+        <div class="pd-gallery">
+            <div class="pd-thumbnails" aria-label="Miniatury zdjęć produktu">
+                @for (var i = 0; i < images.Count; i++)
+                {
+                    <button class="pd-thumb @(i == 0 ? "is-active" : "")" type="button" data-index="@i"
+                            aria-label="Pokaż zdjęcie @(i + 1)" aria-pressed="@(i == 0 ? "true" : "false")">
+                        <img src="@images[i]" alt="" loading="lazy"
+                             onerror="this.onerror=null;this.src='/images/products/placeholder.png'" />
+                    </button>
+                }
+            </div>
+
+            <div class="pd-gallery-frame">
+                <div class="pd-mobile-actions">
+                    <button type="button" class="pd-round pd-favorite" aria-label="Dodaj do ulubionych"
+                            aria-pressed="false" title="Ulubione">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path
+                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z" />
+                        </svg>
+                    </button>
+                    <button type="button" class="pd-round pd-share" aria-label="Udostępnij produkt" title="Udostępnij">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="18" cy="5" r="3" />
+                            <circle cx="6" cy="12" r="3" />
+                            <circle cx="18" cy="19" r="3" />
+                            <path d="m8.7 10.7 6.6-4.1m-6.6 8.8 6.6 4.1" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="pd-track" id="pd-track" aria-label="Galeria zdjęć produktu">
+                    @for (var i = 0; i < images.Count; i++)
+                    {
+                        <div class="pd-slide" data-slide="@i">
+                            <img src="@images[i]" alt="@Model.Name — zdjęcie @(i + 1)"
+                                 loading="@(i == 0 ? "eager" : "lazy")"
+                                 onerror="this.onerror=null;this.src='/images/products/placeholder.png'" />
+                        </div>
+                    }
+                </div>
+                @if (images.Count > 1)
+                {
+                    <output id="pd-counter" class="pd-counter" aria-live="polite">1 / @images.Count</output>
+                }
+            </div>
+        </div>
+
+        <div class="pd-product-info">
+            <div class="pd-title-line">
+                <span class="pd-category">@Model.Subcategory.Name</span>
+                <div class="pd-desktop-actions">
+                    <button type="button" class="pd-text-action pd-favorite" aria-label="Dodaj do ulubionych"
+                            aria-pressed="false">
+                        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor"
+                             stroke-width="1.8" aria-hidden="true">
+                            <path
+                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z" />
+                        </svg>
+                        Ulubione
+                    </button>
+                    <button type="button" class="pd-text-action pd-share">
+                        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor"
+                             stroke-width="1.8" aria-hidden="true">
+                            <circle cx="18" cy="5" r="3" />
+                            <circle cx="6" cy="12" r="3" />
+                            <circle cx="18" cy="19" r="3" />
+                            <path d="m8.7 10.7 6.6-4.1m-6.6 8.8 6.6 4.1" />
+                        </svg>
+                        Udostępnij
+                    </button>
+                </div>
+            </div>
+
+            <h1>@Model.Name</h1>
+            <div class="pd-pricing">
+                @if (Model.OnSale)
+                {
+                    <span class="pd-original-price">@Model.Price.ToString("N2", new CultureInfo("pl-PL")) zł</span>
+                    <span class="pd-promo">Promocja</span>
+                }
+                <strong class="pd-price">@price.ToString("N2", new CultureInfo("pl-PL")) zł</strong>
+            </div>
+            <p class="pd-lead">@description</p>
+
+            <div class="pd-purchase">
+                <div class="pd-quantity-row">
+                    <label for="pd-quantity">Ilość</label>
+                    <div class="pd-quantity">
+                        <button type="button" id="pd-minus" aria-label="Zmniejsz ilość">−</button>
+                        <output id="pd-quantity" aria-live="polite">1</output>
+                        <button type="button" id="pd-plus" aria-label="Zwiększ ilość">+</button>
+                    </div>
+                </div>
+                <button type="button" class="pd-add-cart" id="pd-add-cart">
+                    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="9" cy="21" r="1" />
+                        <circle cx="20" cy="21" r="1" />
+                        <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6" />
+                    </svg>
+                    <span>Dodaj do koszyka</span>
+                </button>
+            </div>
+            <p class="pd-delivery-note">Dostawa kurierem lub odbiór osobisty — wybór podczas finalizacji zamówienia.</p>
+            <p id="pd-feedback" class="pd-feedback" role="status" aria-live="polite"></p>
+        </div>
+    </div>
+
+    <section class="pd-extra" aria-label="Informacje o produkcie">
+        <div class="pd-extra-item" id="pd-description">
+            <details open>
+                <summary>Opis produktu</summary>
+                <p>@description</p>
+            </details>
+        </div>
+        <div class="pd-extra-item">
+            <details>
+                <summary>Szczegóły</summary>
+                <p>Kategoria: @Model.Category.Name</p>
+                <p>Podkategoria: @Model.Subcategory.Name</p>
+            </details>
+        </div>
+        <div class="pd-extra-item">
+            <details>
+                <summary>Dostawa i odbiór</summary>
+                <p>Dostawa kurierem lub odbiór osobisty. Koszt dostawy zostanie przedstawiony w formularzu zamówienia.
+                </p>
+            </details>
+        </div>
+    </section>
+</article>
+
+<script src="~/js/product-details.js" asp-append-version="true"></script>

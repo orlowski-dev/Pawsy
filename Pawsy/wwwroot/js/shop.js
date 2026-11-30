@@ -91,15 +91,16 @@ document.addEventListener("DOMContentLoaded", () => {
   // KOSZYK - OPERACJE
   // ========================================
 
-  function addToCart(product) {
+  function addToCart(product, quantity = 1) {
+    if (!Number.isSafeInteger(quantity) || quantity < 1) return;
     const existing = cart.find((p) => p.id === product.id);
 
     if (existing) {
-      existing.quantity++;
+      existing.quantity += quantity;
     } else {
       cart.push({
         ...product,
-        quantity: 1,
+        quantity,
       });
     }
 
@@ -532,6 +533,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (product) addToCart(product);
     }
+  });
+
+  // Zdarzenia ze strony Details — jedna wspólna logika localStorage.
+  document.addEventListener("pawsy:add-to-cart", (event) => {
+    const { product, quantity = 1 } = event.detail ?? {};
+    if (validProduct(product)) addToCart(product, quantity);
+  });
+
+  document.addEventListener("pawsy:toggle-favorite", (event) => {
+    const { product } = event.detail ?? {};
+    if (validProduct(product)) toggleFavorite(product);
   });
 
   // ========================================

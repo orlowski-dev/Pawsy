@@ -22,6 +22,34 @@
 }
 
 <link rel="stylesheet" href="~/css/products.css" asp-append-version="true" />
+<style>
+    .product-image>.product-details-link {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    .product-image>.product-details-link img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .product-name-link {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .product-name-link:hover {
+        color: #ff6a00;
+    }
+
+    .product-name-link:focus-visible,
+    .product-details-link:focus-visible {
+        outline: 2px solid #ff6a00;
+        outline-offset: 3px;
+    }
+</style>
 
 <section class="catalog">
 
@@ -130,8 +158,11 @@
 
                         <div class="product-image">
 
-                            <img src="@imagePath" alt="@product.Name" loading="lazy"
-                                 onerror="this.onerror=null;this.src='/images/products/placeholder.png';" />
+                            <a asp-controller="Product" asp-action="Details" asp-route-id="@product.Id"
+                               class="product-details-link" aria-label="Zobacz szczegóły: @product.Name">
+                                <img src="@imagePath" alt="@product.Name" loading="lazy"
+                                     onerror="this.onerror=null;this.src='/images/products/placeholder.png';" />
+                            </a>
 
                             @if (product.OnSale)
                             {
@@ -157,7 +188,8 @@
                             </p>
 
                             <h3 class="product-name">
-                                @product.Name
+                                <a asp-controller="Product" asp-action="Details" asp-route-id="@product.Id"
+                                   class="product-name-link">@product.Name</a>
                             </h3>
 
                             <div class="product-bottom">
