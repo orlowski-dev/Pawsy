@@ -16,7 +16,7 @@ public class ProductController : Controller
     public async Task<IActionResult> Index()
     {
         var products = await _context
-            .Products!.Include(p => p.Category)
+            .Products.Include(p => p.Category)
             .Include(p => p.Subcategory)
             .AsNoTracking()
             .ToListAsync();

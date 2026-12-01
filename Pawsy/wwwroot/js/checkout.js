@@ -174,7 +174,7 @@ document.addEventListener("DOMContentLoaded", () => {
     );
     updateDelivery();
 
-    form.addEventListener("submit", (event) => {
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
       let firstInvalid = null;
       for (const name of fields)
@@ -202,41 +202,106 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       const method = selectedDelivery();
-      const now = new Date();
-      // Numer wyłącznie do prezentacji interfejsu; docelowo generowany przez backend.
-      const number = String(now.getTime()).slice(-9).padStart(9, "0");
-      const order = {
-        number,
-        createdAt: now.toISOString(),
-        customer: Object.fromEntries(
-          fields.map((name) => [
-            name,
-            addressFields.includes(name) && method === "pickup"
-              ? ""
-              : form.elements[name].value.trim(),
-          ]),
-        ),
-        note: form.elements.note.value.trim(),
-        delivery: method,
-        payment: selectedPayment(),
-        items,
-        subtotalGrosze: subtotal(items),
-        deliveryGrosze: deliveryFee(method),
-        totalGrosze: subtotal(items) + deliveryFee(method),
-      };
+      const message = $("#checkout-form-message");
+      const submitButton = form.querySelector('button[type="submit"]');
 
-      try {
-        sessionStorage.setItem(ORDER_KEY, JSON.stringify(order));
-        localStorage.setItem(CART_KEY, "[]");
-      } catch {
-        show($("#checkout-form-message"), true);
+      const token = form.querySelector(
+        'input[name="__RequestVerificationToken"]',
+      )?.value;
+
+      if (!token) {
+        show(message, true);
         setText(
           "#checkout-form-message",
-          "Nie udało się zakończyć formularza. Spróbuj ponownie.",
+          "Brak tokenu bezpieczeństwa. Odśwież stronę.",
         );
         return;
       }
-      window.location.assign("/Checkout/Confirmation");
+
+      if (submitButton?.disabled) return;
+
+      if (submitButton) submitButton.disabled = true;
+      show(message, false);
+
+      try {
+        const request = {
+          items: items.map((item) => ({
+            productId: item.id,
+            quantity: item.quantity,
+          })),
+        };
+
+        const response = await fetch("/Orders", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            RequestVerificationToken: token,
+          },
+          body: JSON.stringify(request),
+        });
+
+        if (response.redirected) {
+          throw new Error("Zaloguj się, aby złożyć zamówienie.");
+        }
+
+        if (!response.ok) {
+          throw new Error(
+            response.status === 401
+              ? "Zaloguj się, aby złożyć zamówienie."
+              : "Nie udało się zapisać zamówienia.",
+          );
+        }
+
+        const result = await response.json();
+
+        if (!result.orderId) {
+          throw new Error("Nie otrzymano identyfikatora zamówienia.");
+        }
+
+        // Kopia danych do wyświetlenia na stronie potwierdzenia.
+        const order = {
+          number: result.orderId,
+          createdAt: new Date().toISOString(),
+
+          customer: Object.fromEntries(
+            fields.map((name) => [
+              name,
+              addressFields.includes(name) && method === "pickup"
+                ? ""
+                : form.elements[name].value.trim(),
+            ]),
+          ),
+
+          note: form.elements.note.value.trim(),
+          delivery: method,
+          payment: selectedPayment(),
+          items,
+          subtotalGrosze: subtotal(items),
+          deliveryGrosze: deliveryFee(method),
+          totalGrosze: subtotal(items) + deliveryFee(method),
+        };
+
+        try {
+          sessionStorage.setItem(ORDER_KEY, JSON.stringify(order));
+        } catch (error) {
+          console.warn("Nie zapisano podglądu zamówienia.", error);
+        }
+
+        // Koszyk czyścimy dopiero po udanym zapisie w SQLite.
+        localStorage.removeItem(CART_KEY);
+
+        window.location.assign(
+          `/Checkout/Confirmation?orderId=${encodeURIComponent(result.orderId)}`,
+        );
+      } catch (error) {
+        show(message, true);
+        setText(
+          "#checkout-form-message",
+          error.message || "Wystąpił błąd podczas składania zamówienia.",
+        );
+      } finally {
+        if (submitButton) submitButton.disabled = false;
+      }
     });
   }
 

@@ -165,7 +165,12 @@ public static class DbSeeder
                 "Smycze i obroże",
                 "Flexi New Classic M 5 m",
                 69.99M,
-                ["/images/products/placeholder.png"]
+                [
+                    "/images/products/szelki-1.png",
+                    "/images/products/szelki-2.png",
+                    "/images/products/szelki-3.png",
+                    "/images/products/szelki-4.png",
+                ]
             ),
             (
                 "pies",

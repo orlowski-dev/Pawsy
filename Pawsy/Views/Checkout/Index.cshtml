@@ -18,6 +18,8 @@
 
       <div class="checkout-grid" id="checkout-content" hidden>
         <form id="checkout-form" class="checkout-form" novalidate>
+          @Html.AntiForgeryToken()
+
           <section class="checkout-panel">
             <div class="checkout-panel-head">
               <h2>Dane kontaktowe</h2>
