@@ -1,0 +1,27 @@
+@{
+    ViewData["Title"] = "Potwierdzenie zamówienia";
+}
+<section class="checkout-page checkout-page--confirmation" id="order-confirmation-page">
+  <div class="checkout-confirmation" id="confirmation-content" hidden>
+    <img class="checkout-paw-image" src="~/images/checkout/paw-print.png" alt="" />
+    <h1>Dziękujemy za zamówienie!</h1>
+    <p class="checkout-confirmation-lead">Twoje zamówienie zostało przyjęte i jest w trakcie realizacji.</p>
+
+    <div class="checkout-confirmation-stats">
+      <div><span>Numer zamówienia</span><strong id="confirmation-number">—</strong></div>
+      <div><span>Przewidywana dostawa</span><strong id="confirmation-delivery">—</strong></div>
+      <div><span>Data zamówienia</span><strong id="confirmation-date">—</strong></div>
+    </div>
+
+    <div class="checkout-confirmation-actions">
+      <a asp-controller="Checkout" asp-action="Details" class="checkout-button checkout-button--primary">Zobacz szczegóły zamówienia</a>
+      <a asp-controller="Product" asp-action="Index" class="checkout-button checkout-button--outline">Wróć na zakupy</a>
+    </div>
+  </div>
+  <div class="checkout-empty checkout-confirmation-missing" id="confirmation-missing" hidden>
+    <h1>Brak dostępnego potwierdzenia</h1>
+    <p>Nie znaleziono zamówienia w bieżącej sesji przeglądarki.</p>
+    <a asp-controller="Cart" asp-action="Index" class="checkout-button checkout-button--primary">Przejdź do koszyka</a>
+  </div>
+  <div class="checkout-waves" aria-hidden="true"></div>
+</section>
