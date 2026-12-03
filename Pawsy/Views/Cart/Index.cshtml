@@ -35,6 +35,33 @@
 
     </div>
 
+<div class="free-shipping" id="free-shipping" hidden>
+    <div class="free-shipping__message">
+        <span aria-hidden="true">🚚</span>
+        <span id="free-shipping-message"></span>
+    </div>
+
+    <div
+        class="free-shipping__track"
+        role="progressbar"
+        aria-label="Postęp do darmowej dostawy"
+        aria-valuemin="0"
+        aria-valuemax="200"
+        aria-valuenow="0"
+        id="free-shipping-progress"
+    >
+        <div
+            class="free-shipping__fill"
+            id="free-shipping-fill"
+        ></div>
+    </div>
+
+    <div class="free-shipping__labels">
+        <span id="free-shipping-current">0,00 zł</span>
+        <span>200,00 zł</span>
+    </div>
+</div>
+
     <!-- KOSZYK Z PRODUKTAMI -->
     <div id="cart-content" class="cart-layout" hidden>
 
@@ -103,3 +130,7 @@
     </div>
 
 </section>
+
+@section Scripts {
+    <script src="~/js/free-shipping.js" asp-append-version="true"></script>
+}

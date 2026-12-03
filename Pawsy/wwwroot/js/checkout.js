@@ -3,6 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const CART_KEY = "pawsy-cart";
   const ORDER_KEY = "pawsy-preview-order";
   const COURIER_FEE_GROSZE = 1599;
+  const FREE_DELIVERY_THRESHOLD_GROSZE = 20000;
   const currency = new Intl.NumberFormat("pl-PL", {
     style: "currency",
     currency: "PLN",
@@ -47,9 +48,19 @@ document.addEventListener("DOMContentLoaded", () => {
       0,
     );
   }
-  function deliveryFee(method) {
-    return method === "pickup" ? 0 : COURIER_FEE_GROSZE;
+
+  function deliveryFee(method, subtotalGrosze) {
+    if (method === "pickup") {
+      return 0;
+    }
+
+    if (subtotalGrosze >= FREE_DELIVERY_THRESHOLD_GROSZE) {
+      return 0;
+    }
+
+    return COURIER_FEE_GROSZE;
   }
+
   function deliveryName(method) {
     return method === "pickup" ? "Odbiór osobisty" : "Przesyłka kurierska";
   }
@@ -120,15 +131,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function refreshSummary() {
       const items = cartItems();
-      const shipping = deliveryFee(selectedDelivery());
+
+      const productsTotal = subtotal(items);
+      const shipping = deliveryFee(selectedDelivery(), productsTotal);
+
+      const finalTotal = productsTotal + shipping;
+
       $("#checkout-items").replaceChildren(...items.map(productRow));
+
       setText(
         "#checkout-count",
         items.reduce((sum, p) => sum + p.quantity, 0),
       );
-      setText("#checkout-subtotal", formatMoney(subtotal(items)));
-      setText("#checkout-delivery-cost", formatMoney(shipping));
-      setText("#checkout-total", formatMoney(subtotal(items) + shipping));
+
+      setText("#checkout-subtotal", formatMoney(productsTotal));
+
+      setText(
+        "#checkout-delivery-cost",
+        shipping === 0 ? "Gratis" : formatMoney(shipping),
+      );
+
+      setText("#checkout-total", formatMoney(finalTotal));
     }
 
     function updateDelivery() {
@@ -277,8 +300,8 @@ document.addEventListener("DOMContentLoaded", () => {
           payment: selectedPayment(),
           items,
           subtotalGrosze: subtotal(items),
-          deliveryGrosze: deliveryFee(method),
-          totalGrosze: subtotal(items) + deliveryFee(method),
+          deliveryGrosze: deliveryFee(method, subtotal(items)),
+          totalGrosze: subtotal(items) + deliveryFee(method, subtotal(items)),
         };
 
         try {
