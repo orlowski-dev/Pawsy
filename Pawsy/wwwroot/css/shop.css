@@ -1184,3 +1184,59 @@
   outline: 2px solid #ff6a00;
   outline-offset: 3px;
 }
+
+.free-shipping {
+  margin-bottom: 24px;
+  padding: 20px;
+  border: 1px solid #ececec;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.free-shipping[hidden] {
+  display: none;
+}
+
+.free-shipping__message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  color: #171717;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.free-shipping__track {
+  height: 9px;
+  background: #f0f0f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.free-shipping__fill {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: #ff9f00;
+  transition: width 0.3s ease;
+}
+
+.free-shipping__labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 9px;
+  color: #777;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .free-shipping {
+    padding: 15px;
+    margin-bottom: 16px;
+  }
+
+  .free-shipping__message {
+    font-size: 13px;
+  }
+}
