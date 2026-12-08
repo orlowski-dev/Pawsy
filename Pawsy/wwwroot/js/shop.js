@@ -347,6 +347,8 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelector("#cart-subtotal").textContent = total;
 
     document.querySelector("#cart-total").textContent = total;
+
+    window.PawsyDelivery?.refresh();
   }
 
   // ========================================
