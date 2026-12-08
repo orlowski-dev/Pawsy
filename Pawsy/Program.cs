@@ -1,4 +1,6 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Scaffolding.Metadata;
 using Pawsy.Data;
 using Pawsy.Models;
 
@@ -8,10 +10,7 @@ var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
     ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options
-        .UseSqlite(connectionString)
-        .UseSeeding(DbSeeder.Seed)
-        .UseAsyncSeeding(DbSeeder.SeedAsync)
+    options.UseSqlite(connectionString).UseSeeding(DbSeeder.Seed)
 );
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
@@ -21,6 +20,7 @@ builder
         options.SignIn.RequireConfirmedAccount = false;
         options.User.RequireUniqueEmail = true;
     })
+    .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddControllersWithViews();
 
@@ -76,5 +76,11 @@ app.MapControllerRoute(name: "default", pattern: "{controller=Home}/{action=Inde
     .WithStaticAssets();
 
 app.MapRazorPages().WithStaticAssets();
+
+using (var scope = app.Services.CreateScope())
+{
+    Console.WriteLine("Admin seeder");
+    await DbSeeder.CreateAdminUser(scope.ServiceProvider);
+}
 
 app.Run();
