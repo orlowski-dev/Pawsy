@@ -50,6 +50,13 @@ app.UseAuthorization();
 
 app.MapStaticAssets();
 
+app.MapAreaControllerRoute(
+        name: "admin",
+        areaName: "Admin",
+        pattern: "Admin/{controller=Dashboard}/{action=Index}/{id?}"
+    )
+    .RequireAuthorization(policy => policy.RequireRole("Admin"));
+
 app.MapControllerRoute(
         name: "product",
         pattern: "Product/{action=Index}",

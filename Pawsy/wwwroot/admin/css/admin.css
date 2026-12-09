@@ -1,0 +1,64 @@
+@import url("https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,100..900;1,100..900&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap");
+
+:root {
+    --bg-color: #fff;
+    --text-color: #000;
+    --icon-button-hover: #ebebeb;
+    --transition: 0.13s ease-in-out;
+    --primary-color: #ffa502;
+    --primary-color-hover: rgb(211, 137, 1);
+    --secondary-font: "Bricolage Grotesque";
+}
+
+* {
+    box-sizing: border-box;
+    outline: none !important;
+    font-family: "Albert Sans", sans-serif;
+    font-optical-sizing: auto;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+.main-container {
+    display: grid;
+    grid-template-columns: 64px auto;
+    gap: 24px;
+    height: 100dvh;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    border-right: 1px solid #eee;
+    padding: 15px 0;
+}
+
+.nav-logo {
+    width: 32px;
+}
+
+table tbody tr th {
+    font-weight: normal;
+}
+
+th,
+td {
+    padding: 5px;
+}
+
+table {
+    border: 1px solid #eee;
+    border-radius: 15px;
+    padding: 15px;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+}

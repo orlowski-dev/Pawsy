@@ -1,5 +1,5 @@
 @{
-    ViewData["Title"] = "Twoje konto";
+ViewData["Title"] = "Twoje konto";
 }
 @model Pawsy.ViewModels.UserProfileViewModel
 
@@ -8,6 +8,11 @@
     <p>Email: @Model.Email</p>
     <p>Nazwa użytkownika: @Model.Username</p>
     <p>Id użytkownika: @Model.Id</p>
+    @if(User.IsInRole("Admin")) {
+    <p>
+        <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Panel administratora</a>
+    </p>
+    }
     <form method="POST" asp-controller="Account" asp-action="Logout">
         @Html.AntiForgeryToken()
         <input type="submit" value="Wyloguj się" class="pill">
