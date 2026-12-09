@@ -1,0 +1,9 @@
+@model Product
+@{ ViewData["Title"] = "Usuń produkt"; }
+<h1>Usuń produkt</h1>
+<p>Czy na pewno usunąć produkt @Model.Name?</p>
+<form asp-area="Admin" asp-controller="Products" asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <div asp-validation-summary="All"></div>
+    <button type="submit">Usuń</button>
+</form>
+<a asp-action="Index">Powrót do listy</a>

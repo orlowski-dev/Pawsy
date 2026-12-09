@@ -1,0 +1,8 @@
+@model Pawsy.Areas.Admin.Controllers.ProductFormVM
+@{ ViewData["Title"] = "Edytuj produkt"; }
+<h1>Edytuj produkt</h1>
+<form asp-area="Admin" asp-controller="Products" asp-action="Edit" asp-route-id="@ViewBag.Id" method="post">
+    <partial name="_Form" model="Model" />
+</form>
+<a asp-action="Index">Powrót do listy</a>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
