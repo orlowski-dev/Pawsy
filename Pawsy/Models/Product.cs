@@ -18,5 +18,5 @@ public sealed class Product
     public decimal? SalePrice { get; set; }
 
     [NotMapped]
-    public bool OnSale => SalePrice is not null;
+    public bool OnSale => SalePrice.HasValue && SalePrice.Value > 0 && SalePrice.Value < Price;
 }
