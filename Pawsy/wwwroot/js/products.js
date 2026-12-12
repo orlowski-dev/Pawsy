@@ -7,6 +7,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (!grid) return;
 
+  // Desktop: filtry pozostają rozwinięte w sidebarze.
+  // Mobile/tablet do 768 px: przy pierwszym wejściu są zwinięte.
+  const filterDetails = document.querySelector("#catalog-filter-details");
+  const desktopFilters = window.matchMedia("(min-width: 769px)");
+  if (filterDetails) {
+    const adaptFilters = () => {
+      filterDetails.open = desktopFilters.matches;
+    };
+    adaptFilters();
+    desktopFilters.addEventListener("change", adaptFilters);
+  }
+
   const cards = [...grid.querySelectorAll(".product-card")];
 
   const subcategoryInputs = [

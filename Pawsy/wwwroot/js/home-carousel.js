@@ -27,7 +27,8 @@ document.addEventListener("DOMContentLoaded", () => {
       if (active) dot.setAttribute("aria-current", "true");
       else dot.removeAttribute("aria-current");
     });
-    if (announce && status) status.textContent = `Baner ${current + 1} z ${slides.length}`;
+    if (announce && status)
+      status.textContent = `Baner ${current + 1} z ${slides.length}`;
   }
 
   function stopAutoplay() {
@@ -37,8 +38,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function startAutoplay() {
     stopAutoplay();
-    if (reduceMotion.matches || document.hidden || carousel.matches(":hover") || carousel.contains(document.activeElement)) return;
-    intervalId = window.setInterval(() => showSlide(current + 1, false), autoplayDelay);
+    if (
+      reduceMotion.matches ||
+      document.hidden ||
+      carousel.contains(document.activeElement)
+    )
+      return;
+    intervalId = window.setInterval(
+      () => showSlide(current + 1, false),
+      autoplayDelay,
+    );
   }
 
   function change(index) {
@@ -54,28 +63,43 @@ document.addEventListener("DOMContentLoaded", () => {
   // aby nie blokować pionowego przewijania strony.
   const slidesArea = carousel.querySelector(".home-carousel__slides");
   let startY = null;
-  slidesArea.addEventListener("touchstart", (event) => {
-    if (event.touches.length !== 1) return;
-    startX = event.touches[0].clientX;
-    startY = event.touches[0].clientY;
-    stopAutoplay();
-  }, { passive: true });
-  slidesArea.addEventListener("touchend", (event) => {
-    if (startX === null || startY === null || !event.changedTouches.length) return;
-    const dx = event.changedTouches[0].clientX - startX;
-    const dy = event.changedTouches[0].clientY - startY;
+  slidesArea.addEventListener(
+    "touchstart",
+    (event) => {
+      if (event.touches.length !== 1) return;
+      startX = event.touches[0].clientX;
+      startY = event.touches[0].clientY;
+      stopAutoplay();
+    },
+    { passive: true },
+  );
+  slidesArea.addEventListener(
+    "touchend",
+    (event) => {
+      if (startX === null || startY === null || !event.changedTouches.length)
+        return;
+      const dx = event.changedTouches[0].clientX - startX;
+      const dy = event.changedTouches[0].clientY - startY;
+      startX = null;
+      startY = null;
+      if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        change(current + (dx < 0 ? 1 : -1));
+      } else startAutoplay();
+    },
+    { passive: true },
+  );
+  slidesArea.addEventListener("touchcancel", () => {
     startX = null;
     startY = null;
-    if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
-      change(current + (dx < 0 ? 1 : -1));
-    } else startAutoplay();
-  }, { passive: true });
-  slidesArea.addEventListener("touchcancel", () => { startX = null; startY = null; startAutoplay(); });
+    startAutoplay();
+  });
 
-  carousel.addEventListener("mouseenter", stopAutoplay);
-  carousel.addEventListener("mouseleave", startAutoplay);
+  // Ruch kursora nie zatrzymuje automatycznego przewijania.
+  // Kliknięcie kropki lub strzałki nadal natychmiast zmienia slajd.
   carousel.addEventListener("focusin", stopAutoplay);
-  carousel.addEventListener("focusout", () => window.requestAnimationFrame(startAutoplay));
+  carousel.addEventListener("focusout", () =>
+    window.requestAnimationFrame(startAutoplay),
+  );
   document.addEventListener("visibilitychange", startAutoplay);
   reduceMotion.addEventListener("change", startAutoplay);
 

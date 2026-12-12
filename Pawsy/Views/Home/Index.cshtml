@@ -1,4 +1,4 @@
-﻿@model Pawsy.Models.HomeViewModel
+@model Pawsy.Models.HomeViewModel
 @{
     ViewData["Title"] = "Strona główna";
 }
@@ -20,8 +20,8 @@
                 <p class="home-carousel__eyebrow">Pawsy poleca</p>
                 <h2>Prrromocje dla<br />Twojego pupila</h2>
                 <p>Wybrane produkty w niższych cenach.</p>
-                @* Do czasu wdrożenia strony promocji CTA prowadzi do katalogu. *@
-                <a class="home-carousel__cta" asp-controller="Product" asp-action="Index">Przeglądaj produkty</a>
+                <a class="home-carousel__cta" asp-controller="Product" asp-action="Index"
+                   asp-route-promotions="true">Zobacz promocje</a>
             </div>
             <span class="home-carousel__discount" aria-hidden="true">%</span>
             <img class="home-carousel__pet home-carousel__pet--cat" src="~/images/banners/kotek-wloczka.png"
@@ -62,38 +62,31 @@
     <p class="sr-only" id="home-carousel-status" aria-live="polite" aria-atomic="true"></p>
 </section>
 
-<section class="home-promotions">
+<div class="home-sections">
+    <section class="home-promotions home-section" aria-labelledby="home-promotions-title">
+        <div class="home-section-heading home-section__heading">
+            <h2 id="home-promotions-title">Aktualne promocje</h2>
+            <a asp-controller="Product" asp-action="Index" asp-route-promotions="true">
+                Zobacz wszystkie promocje
+            </a>
+        </div>
 
-    <div class="home-section-heading">
-        <h2>Aktualne promocje</h2>
-
-        <a asp-controller="Product" asp-action="Index" asp-route-promotions="true">
-            Zobacz wszystkie promocje
-        </a>
-    </div>
-
-    <div class="home-products-grid">
-
-        @foreach (var product in Model.Promotions)
+        @if (Model.Promotions.Any())
         {
-            <partial name="_HomeProductCard" model="product" />
+            <div class="home-products-grid home-products">
+                @foreach (var product in Model.Promotions)
+                {
+                    <partial name="_HomeProductCard" model="product" />
+                }
+            </div>
         }
+        else
+        {
+            <p class="home-products-empty">Aktualnie brak produktów w promocji.</p>
+        }
+    </section>
+</div>
 
-    </div>
-
-</section>
-
-@foreach (var product in Model.Promotions)
-{
-    var currentPrice = product.SalePrice ?? product.Price;
-
-    <article class="product-card" data-product-id="@product.Id" data-name="@product.Name"
-             data-price="@currentPrice.ToString(System.Globalization.CultureInfo.InvariantCulture)"
-             data-category="@product.Category.Name" data-subcategory="@product.Subcategory.Name">
-
-        <!-- Zawartość karty produktu -->
-    </article>
-}
 @section Scripts {
     <script src="~/js/home-carousel.js" asp-append-version="true"></script>
 }

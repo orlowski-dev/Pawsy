@@ -687,3 +687,169 @@
     padding: 32px;
   }
 }
+
+/* ============================================================
+   Katalog P1: filtry zwijane na mobile i kompaktowe karty.
+   Reguły celowo ograniczone do .catalog, nie zmieniają kart
+   na stronie głównej ani pozostałych podstron.
+   ============================================================ */
+.catalog,
+.catalog * {
+  box-sizing: border-box;
+}
+.catalog-layout,
+.catalog-content,
+.products-grid {
+  min-width: 0;
+}
+.catalog-filter-summary {
+  cursor: pointer;
+  list-style: none;
+}
+.catalog-filter-summary::-webkit-details-marker {
+  display: none;
+}
+.catalog-filter-chevron {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.18s ease;
+}
+.catalog-filter-details[open] .catalog-filter-chevron {
+  transform: rotate(225deg);
+}
+.catalog-filter-summary:focus-visible {
+  outline: 3px solid #ff6a00;
+  outline-offset: 3px;
+}
+
+/* Standardowe widoczne filtry w bocznym panelu desktopowym. */
+@media (min-width: 769px) {
+  .catalog-filter-summary {
+    display: none;
+  }
+  .catalog-filter-body {
+    display: block;
+  }
+  .catalog-filters {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .catalog-layout {
+    margin-top: 22px;
+    gap: 16px;
+  }
+  .catalog-filters {
+    padding: 0;
+    overflow: hidden;
+  }
+  .catalog-filter-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .catalog-filter-body {
+    padding: 0 16px 16px;
+  }
+  .catalog-heading h1 {
+    font-size: clamp(24px, 5vw, 30px);
+  }
+  .catalog-toolbar {
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .catalog .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .catalog .product-card {
+    min-width: 0;
+    width: 100%;
+  }
+  .catalog .product-image {
+    padding: 10px;
+  }
+  .catalog .product-info {
+    padding: 10px;
+  }
+  .catalog .product-category {
+    font-size: 11px;
+  }
+  .catalog .product-name {
+    font-size: 13px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    margin-bottom: 12px;
+  }
+  .catalog .product-bottom {
+    gap: 6px;
+    min-width: 0;
+  }
+  .catalog .product-pricing {
+    min-width: 0;
+  }
+  .catalog .product-price,
+  .catalog .sale-price {
+    font-size: clamp(13px, 2.4vw, 17px);
+    white-space: normal;
+  }
+  .catalog .old-price {
+    font-size: 11px;
+  }
+  .catalog .add-to-cart {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+  }
+  .catalog .favorite-btn {
+    width: 32px;
+    height: 32px;
+    top: 8px;
+    right: 8px;
+  }
+  .catalog .sale-badge {
+    left: 7px;
+    top: 8px;
+    font-size: 10px;
+    padding: 5px 7px;
+  }
+}
+
+@media (max-width: 480px) {
+  .catalog {
+    padding-inline: 12px;
+  }
+  .catalog .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .catalog-toolbar {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .catalog .product-image {
+    padding: 8px;
+  }
+  .catalog .product-info {
+    padding: 9px;
+  }
+  .catalog .product-bottom {
+    align-items: flex-end;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .catalog-filter-chevron {
+    transition: none;
+  }
+}

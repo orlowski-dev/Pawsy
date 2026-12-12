@@ -80,39 +80,44 @@
 
         
         <aside class="catalog-filters">
+            <details class="catalog-filter-details" id="catalog-filter-details">
+                <summary class="catalog-filter-summary">
+                    <span>Filtruj produkty</span>
+                    <span class="catalog-filter-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="catalog-filter-body">
 
-            <h2>Filtruj produkty</h2>
+                    <fieldset class="filter-section">
+                        <legend>Podkategorie</legend>
 
-            <fieldset class="filter-section">
-                <legend>Podkategorie</legend>
+                        <label class="filter-option">
+                            <input type="checkbox" id="all-subcategories" checked />
+                            Wszystkie podkategorie
+                        </label>
 
-                <label class="filter-option">
-                    <input type="checkbox" id="all-subcategories" checked />
-                    Wszystkie podkategorie
-                </label>
+                        @foreach (var subcategory in subcategories)
+                        {
+                            <label class="filter-option">
+                                <input type="checkbox" name="subcategory" value="@subcategory" />
 
-                @foreach (var subcategory in subcategories)
-                {
-                    <label class="filter-option">
-                        <input type="checkbox" name="subcategory" value="@subcategory" />
+                                @subcategory
+                            </label>
+                        }
+                    </fieldset>
 
-                        @subcategory
-                    </label>
-                }
-            </fieldset>
+                    <div class="filter-section">
+                        <label for="max-price">
+                            Maksymalna cena
+                        </label>
 
-            <div class="filter-section">
-                <label for="max-price">
-                    Maksymalna cena
-                </label>
+                        <input type="number" id="max-price" min="0" step="1" placeholder="np. 150" />
+                    </div>
 
-                <input type="number" id="max-price" min="0" step="1" placeholder="np. 150" />
-            </div>
-
-            <button type="button" id="clear-filters" class="clear-filters">
-                Wyczyść filtry
-            </button>
-
+                    <button type="button" id="clear-filters" class="clear-filters">
+                        Wyczyść filtry
+                    </button>
+                </div>
+            </details>
         </aside>
 
 

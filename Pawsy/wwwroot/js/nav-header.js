@@ -1,35 +1,42 @@
-﻿// const addInput = () => $('<label for="site-search">Search the site:</label>
-// <input type="search" id="site-search" name="q" />"
-const openMenu = () => $(".nav-header").css("transform", "translateX(0)");
-const closeMenu = () => $(".nav-header").css("transform", "translateX(100%)");
+(() => {
+  const drawer = document.getElementById("site-nav");
+  const openButton = document.getElementById("open-mobile-menu-btn");
+  const closeButton = document.getElementById("close-mobile-menu-btn");
 
-$("#open-mobile-menu-btn").click((e) => {
-  e.preventDefault();
-  openMenu();
-});
+  if (!drawer || !openButton || !closeButton) return;
 
-$("#close-mobile-menu-btn").click((e) => {
-  e.preventDefault();
-  closeMenu();
-});
+  const desktop = window.matchMedia("(min-width: 1100px)");
+  let previousFocus = null;
 
-$(window).resize(() => {
-  if (window.innerWidth >= 800) {
-    closeMenu();
-    addInput();
+  function setOpen(open, restoreFocus = false) {
+    const mobileOpen = !desktop.matches && open;
+    drawer.classList.toggle("is-open", mobileOpen);
+    document.body.classList.toggle("nav-open", mobileOpen);
+    openButton.setAttribute("aria-expanded", String(mobileOpen));
+    drawer.inert = !desktop.matches && !mobileOpen;
+
+    if (mobileOpen) {
+      previousFocus = document.activeElement;
+      closeButton.focus();
+    } else if (restoreFocus && previousFocus instanceof HTMLElement) {
+      previousFocus.focus();
+      previousFocus = null;
+    }
   }
-});
 
-// $(document).ready(function(){
-//   $("#btn1").click(function(){
-//     $("p").append(" <b>Appended text</b>.");
-//   });
+  openButton.addEventListener("click", () => setOpen(true));
+  closeButton.addEventListener("click", () => setOpen(false, true));
 
-//   $("#btn2").click(function(){
-//     $("ol").append("<li>Appended item</li>");
-//   });
-// });
-// <label for="site-search">Search the site:</label>
-// <input type="search" id="site-search" name="q" />
+  drawer.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setOpen(false);
+  });
 
-// <button>Search</button>
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && drawer.classList.contains("is-open")) {
+      setOpen(false, true);
+    }
+  });
+
+  desktop.addEventListener("change", () => setOpen(false));
+  setOpen(false);
+})();

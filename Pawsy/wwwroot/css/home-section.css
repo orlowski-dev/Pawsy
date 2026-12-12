@@ -1,0 +1,404 @@
+/* Pawsy: sekcje strony głównej. Klasy zgodne z Home/Index.cshtml. */
+.home-sections {
+  width: min(1200px, calc(100% - 32px));
+  margin: 0 auto;
+  padding-bottom: 30px;
+  font-family: "Albert Sans", sans-serif;
+}
+.home-promotions {
+  width: min(1200px, calc(100% - 32px));
+  margin: 32px auto 38px;
+  font-family: "Albert Sans", sans-serif;
+}
+/* Jeśli sekcja jest już we wspólnym kontenerze, bez dodatkowego zwężania. */
+.home-sections .home-promotions {
+  width: 100%;
+}
+.home-section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.home-section-heading h2 {
+  font:
+    800 clamp(24px, 3vw, 32px)/1.2 "Bricolage Grotesque",
+    sans-serif;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+.home-section-heading a {
+  color: #ec7100;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.home-section-heading a:hover {
+  text-decoration: underline;
+}
+.home-categories {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.home-category {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  min-height: 160px;
+  border-radius: 17px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #fff9f3, #ffe4c5);
+  color: #161616;
+  text-decoration: none;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+.home-category:after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: -62px;
+  left: -15%;
+  width: 135%;
+  height: 110px;
+  background: #ffdca9;
+  border-radius: 50%;
+  transform: rotate(-8deg);
+}
+.home-category:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px #00000012;
+  color: #161616;
+}
+.home-category:focus-visible {
+  outline: 3px solid #f70;
+  outline-offset: 3px;
+}
+.home-category__name {
+  position: absolute;
+  z-index: 2;
+  left: 15px;
+  top: 14px;
+  font:
+    800 clamp(18px, 2.4vw, 25px)/1.1 "Bricolage Grotesque",
+    sans-serif;
+}
+.home-category img {
+  position: absolute;
+  height: 93%;
+  max-width: 80%;
+  object-fit: contain;
+  right: -8%;
+  bottom: -3%;
+}
+.home-category__emoji {
+  position: absolute;
+  right: 6%;
+  bottom: -6%;
+  font-size: clamp(72px, 12vw, 135px);
+  line-height: 1;
+}
+.home-promo-banner {
+  position: relative;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr;
+  min-height: 360px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fffaf5, #ffe9d6);
+  margin: 28px 0 36px;
+}
+.home-promo-banner:after {
+  content: "";
+  position: absolute;
+  left: 23%;
+  bottom: -22%;
+  background: #ffdfaf;
+  width: 100%;
+  height: 45%;
+  border-radius: 50%;
+  transform: rotate(-8deg);
+}
+.home-promo-banner__copy {
+  position: relative;
+  z-index: 3;
+  padding: 24px 24px 178px;
+}
+.home-promo-banner__copy h2 {
+  font:
+    800 clamp(29px, 5vw, 44px)/1.05 "Bricolage Grotesque",
+    sans-serif;
+  letter-spacing: -0.035em;
+  margin: 0 0 12px;
+}
+.home-promo-banner__copy h2 span {
+  color: #f06b0a;
+}
+.home-promo-banner__copy p {
+  margin: 0 0 18px;
+}
+.home-promo-banner__copy a {
+  display: inline-flex;
+  padding: 12px 23px;
+  color: #fff;
+  background: #ff7800;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.home-promo-banner__copy a:hover {
+  background: #db6600;
+}
+.home-promo-banner__art img {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  width: min(80%, 460px);
+  max-height: 57%;
+  object-fit: contain;
+  object-position: right bottom;
+}
+.home-promo-banner__tag {
+  position: absolute;
+  right: 6%;
+  top: 34%;
+  z-index: 2;
+  background: #ff6509;
+  color: #fff;
+  font:
+    800 40px/1 "Bricolage Grotesque",
+    sans-serif;
+  padding: 10px 17px;
+  border-radius: 12px;
+  transform: rotate(-13deg);
+}
+.home-products-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.home-products-grid .product-card {
+  width: 100%;
+}
+.home-products-grid .product-image {
+  padding: 10px;
+}
+.home-products-grid .product-info {
+  padding: 12px;
+}
+.home-products-grid .product-name {
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+.home-products-grid .product-category {
+  font-size: 11px;
+}
+.home-products-grid .product-price,
+.home-products-grid .sale-price {
+  font-size: 17px;
+}
+.home-products-grid .add-to-cart {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+.home-products-grid .home-product-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.home-products-grid .home-product-name-link {
+  text-decoration: none;
+  color: inherit;
+}
+.home-products-grid .home-product-name-link:hover {
+  color: #ef6c00;
+}
+.home-products-grid .sale-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #ff6a00;
+  color: white;
+  padding: 6px 9px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
+/* Karty muszą pozostać wewnątrz kolumn siatki. */
+.home-products-grid > .product-card {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+.home-products-grid .product-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+.home-products-grid .product-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+.home-products-grid .product-pricing {
+  min-width: 0;
+}
+.home-products-grid .product-name {
+  overflow-wrap: anywhere;
+}
+.home-products-empty {
+  padding: 24px;
+  background: #fff7ee;
+  border-radius: 12px;
+}
+.home-benefits {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  border-radius: 15px;
+  margin: 36px 0 8px;
+  padding: 20px;
+  background: #fff8f1;
+}
+.home-benefits > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+.home-benefits span {
+  font-size: 26px;
+}
+.home-footer {
+  margin-top: 32px;
+  padding: 30px 18px 16px;
+  background: #202020;
+  color: #fff;
+  font-family: "Albert Sans", sans-serif;
+}
+.home-footer__inner {
+  width: min(1200px, 100%);
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+}
+.home-footer__inner h2 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+.home-footer__inner h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+.home-footer__inner a {
+  display: block;
+  color: #ddd;
+  text-decoration: none;
+  margin: 6px 0;
+  font-size: 14px;
+}
+.home-footer__inner a:hover {
+  color: #ffa502;
+}
+.home-footer__inner p {
+  font-size: 13px;
+  color: #ccc;
+}
+.home-footer__bottom {
+  width: min(1200px, 100%);
+  border-top: 1px solid #555;
+  padding-top: 14px;
+  margin: 20px auto 0;
+  color: #bbb;
+  font-size: 12px;
+}
+@media (min-width: 800px) {
+  .home-sections {
+    width: min(1200px, calc(100% - 48px));
+  }
+  .home-promotions {
+    width: min(1200px, calc(100% - 48px));
+    margin: 40px auto 45px;
+  }
+  .home-sections .home-promotions {
+    width: 100%;
+  }
+  .home-categories {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .home-category {
+    min-height: 170px;
+  }
+  .home-promo-banner {
+    grid-template-columns: 1fr 1fr;
+    min-height: 290px;
+  }
+  .home-promo-banner__copy {
+    padding: 35px 52px;
+  }
+  .home-promo-banner__art img {
+    max-height: 100%;
+    width: 55%;
+    right: 0;
+  }
+  .home-promo-banner__tag {
+    right: 43%;
+    top: 34%;
+  }
+  .home-products-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .home-products-grid .product-info {
+    padding: 16px;
+  }
+  .home-benefits {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .home-footer__inner {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-category {
+    transition: none;
+  }
+}
+
+/* Bardzo wąskie telefony: dwie kolumny bez przewijania strony w poziomie. */
+@media (max-width: 420px) {
+  .home-products-grid {
+    gap: 10px;
+  }
+  .home-products-grid .product-image {
+    padding: 8px;
+  }
+  .home-products-grid .product-info {
+    padding: 10px;
+  }
+  .home-products-grid .product-name {
+    font-size: 13px;
+  }
+  .home-products-grid .product-bottom {
+    gap: 6px;
+  }
+  .home-products-grid .product-price,
+  .home-products-grid .sale-price {
+    font-size: 15px;
+  }
+  .home-products-grid .add-to-cart {
+    width: 34px;
+    height: 34px;
+  }
+}
