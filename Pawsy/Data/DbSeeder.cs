@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Pawsy.Models;
 
@@ -7,6 +8,8 @@ public static class DbSeeder
 {
     public static void Seed(DbContext dbContext, bool _)
     {
+        Console.WriteLine("Running db seeder..");
+
         if (!dbContext.Set<ProductCategory>().Any())
             SeedProductCategory(dbContext);
 
@@ -23,27 +26,36 @@ public static class DbSeeder
         dbContext.SaveChanges();
     }
 
-    public static async Task SeedAsync(
-        DbContext dbContext,
-        bool _,
-        CancellationToken cancellationToken
-    )
-    {
-        if (!await dbContext.Set<ProductCategory>().AnyAsync(cancellationToken))
-            SeedProductCategory(dbContext);
-
-        await dbContext.SaveChangesAsync(cancellationToken);
-
-        if (!await dbContext.Set<ProductSubcategory>().AnyAsync(cancellationToken))
-            SeedProductSubcategory(dbContext);
-
-        await dbContext.SaveChangesAsync(cancellationToken);
-
-        if (!await dbContext.Set<Product>().AnyAsync(cancellationToken))
-            SeedProduct(dbContext);
-
-        await dbContext.SaveChangesAsync(cancellationToken);
-    }
+    //     public static async Task SeedAsync(
+    //         DbContext dbContext,
+    //         bool _,
+    //         CancellationToken cancellationToken
+    //     )
+    //     {
+    //         Console.WriteLine("Running db seeder..");
+    //         if (!await dbContext.Set<ProductCategory>().AnyAsync(cancellationToken))
+    //         {
+    //             Console.WriteLine("Seeding categories..");
+    //             SeedProductCategory(dbContext);
+    //             await dbContext.SaveChangesAsync(cancellationToken);
+    //         }
+    //
+    //         if (!await dbContext.Set<ProductSubcategory>().AnyAsync(cancellationToken))
+    //         {
+    //             Console.WriteLine("Seeding subcategories..");
+    //             SeedProductSubcategory(dbContext);
+    //             await dbContext.SaveChangesAsync(cancellationToken);
+    //         }
+    //
+    //         if (!await dbContext.Set<Product>().AnyAsync(cancellationToken))
+    //         {
+    //             Console.WriteLine("Seeding products..");
+    //             SeedProduct(dbContext);
+    //             await dbContext.SaveChangesAsync(cancellationToken);
+    //         }
+    //
+    //         Console.WriteLine("End of seeder.");
+    //     }
 
     private static void SeedProductSubcategory(DbContext dbContext)
     {
@@ -98,6 +110,61 @@ public static class DbSeeder
                 new ProductCategory { Name = "rybki" },
                 new ProductCategory { Name = "ptaki" }
             );
+    }
+
+    public static async Task CreateAdminUser(IServiceProvider serviceProvider)
+    {
+        var roleManager = serviceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+        var userManager = serviceProvider.GetRequiredService<UserManager<AppUser>>();
+
+        foreach (var role in new[] { "Admin", "User" })
+        {
+            if (!await roleManager.RoleExistsAsync(role))
+            {
+                var result = await roleManager.CreateAsync(new IdentityRole(role));
+                if (!result.Succeeded)
+                {
+                    throw new InvalidOperationException($"Cannot create role: {role}");
+                }
+            }
+        }
+
+        // create admin user if not exist
+        var user = await userManager.FindByNameAsync("admin");
+        if (user is null)
+        {
+            Console.WriteLine("Creating admin user..");
+            var passwd = "SuperSecretPassword123!";
+            user = new AppUser
+            {
+                UserName = "admin",
+                Email = "admin@pawsy.pl",
+                FullName = "Pawsy Administrator",
+                EmailConfirmed = true,
+            };
+            var res = await userManager.CreateAsync(user, passwd);
+            if (!res.Succeeded)
+            {
+                throw new InvalidOperationException(
+                    $"Cannot create admin user: {string.Join("; ", res.Errors.Select(static e => $"{e.Code}: {e.Description}"))}"
+                );
+            }
+        }
+        else
+        {
+            Console.WriteLine("Admin user already exists. Skipping.");
+        }
+
+        // asing Admin role
+        if (!await userManager.IsInRoleAsync(user, "Admin"))
+        {
+            Console.WriteLine("Adding admin user to the Admin role..");
+            var res = await userManager.AddToRoleAsync(user, "Admin");
+            if (!res.Succeeded)
+            {
+                throw new InvalidOperationException("Cannot add admin user to the Admin group");
+            }
+        }
     }
 
     private static void SeedProduct(DbContext dbContext)

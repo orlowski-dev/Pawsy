@@ -1,0 +1,30 @@
+@model Pawsy.Models.ProductSubcategory
+
+@{
+ViewData["Title"] = "Usuń podkategorię produktu";
+}
+
+<h1>Usuń podkategorię produktu</h1>
+
+<h3>Czy na pewno usunąć?</h3>
+<div>
+    <h4>ProductSubcategory</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Name)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Name)
+        </dd>
+        <dt>Kategoria nadrzędna</dt>
+        <dd>@Model.ParentCategory.Name</dd>
+    </dl>
+
+    <form asp-area="Admin" asp-controller="ProductSubcategories" asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <div asp-validation-summary="All"></div>
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Delete" class="btn btn-danger" />
+        <a asp-action="Index">Powrót do listy</a>
+    </form>
+</div>

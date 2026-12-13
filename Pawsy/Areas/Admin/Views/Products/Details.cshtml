@@ -1,0 +1,13 @@
+@model Product
+@{ ViewData["Title"] = "Szczegóły produktu"; }
+<h1>@Model.Name</h1>
+<dl>
+    <dt>Opis</dt><dd>@Model.Description</dd>
+    <dt>Kategoria</dt><dd>@Model.Category.Name</dd>
+    <dt>Podkategoria</dt><dd>@Model.Subcategory.Name</dd>
+    <dt>Cena</dt><dd>@Model.Price zł</dd>
+    <dt>Cena promocyjna</dt><dd>@Model.SalePrice</dd>
+    <dt>Ścieżki obrazów</dt><dd><ul>@foreach (var image in Model.Images) { <li>@image</li> }</ul></dd>
+</dl>
+<a asp-action="Edit" asp-route-id="@Model.Id">Edytuj</a> |
+<a asp-action="Index">Powrót do listy</a>

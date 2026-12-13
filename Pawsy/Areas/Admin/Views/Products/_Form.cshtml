@@ -1,0 +1,11 @@
+@model Pawsy.Areas.Admin.Controllers.ProductFormVM
+<div asp-validation-summary="All"></div>
+<div><label asp-for="Name">Nazwa</label><input asp-for="Name" /><span asp-validation-for="Name"></span></div>
+<div><label asp-for="Description">Opis</label><textarea asp-for="Description"></textarea></div>
+<div><label asp-for="Price">Cena</label><input asp-for="Price" /><span asp-validation-for="Price"></span></div>
+<div><label asp-for="SalePrice">Cena promocyjna</label><input asp-for="SalePrice" /><span asp-validation-for="SalePrice"></span></div>
+<div><label asp-for="SubcategoryId">Kategoria / podkategoria</label>
+    <select asp-for="SubcategoryId" asp-items="ViewBag.Subcategories"><option value="">Wybierz podkategorię</option></select>
+    <span asp-validation-for="SubcategoryId"></span></div>
+<div><label asp-for="Images">Ścieżki obrazów (jedna na linię)</label><textarea asp-for="Images" rows="4"></textarea></div>
+<button type="submit">Zapisz</button>

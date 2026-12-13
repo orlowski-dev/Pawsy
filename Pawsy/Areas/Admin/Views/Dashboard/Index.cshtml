@@ -1,0 +1,41 @@
+@model Pawsy.Areas.Admin.Controllers.DashboardVM
+
+@{
+    ViewData["Title"] = "Panel administracyjny";
+}
+
+<h1>Panel administracyjny</h1>
+
+<section>
+    <h2>Podsumowanie</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Obiekt</th>
+                <th>Suma</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th>
+                    <a asp-area="Admin" asp-controller="ProductCategories" asp-action="Index">
+                        Kategorie produktów
+                    </a>
+                </th>
+                <th>@Model.ProductCategoriesCount</th>
+            </tr>
+            <tr>
+                <th>
+                    <a asp-area="Admin" asp-controller="ProductSubcategories" asp-action="Index">
+                        Podkategorie produktów
+                    </a>
+                </th>
+                <th>@Model.ProductSubcategoriesCount</th>
+            </tr>
+            <tr>
+                <th><a asp-area="Admin" asp-controller="Products" asp-action="Index">Produkty</a></th>
+                <td>@Model.ProductsCount</td>
+            </tr>
+        </tbody>
+    </table>
+</section>

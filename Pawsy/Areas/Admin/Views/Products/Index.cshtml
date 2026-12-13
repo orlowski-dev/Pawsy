@@ -1,0 +1,16 @@
+@model IEnumerable<Product>
+@{ ViewData["Title"] = "Produkty"; }
+<h1>Produkty</h1>
+<p><a asp-action="Create">Dodaj produkt</a></p>
+<table>
+    <thead><tr><th scope="col">Nazwa</th><th scope="col">Kategoria</th><th scope="col">Podkategoria</th><th scope="col">Cena</th><th scope="col">Cena promocyjna</th><th scope="col">Akcje</th></tr></thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr><td>@item.Name</td><td>@item.Category.Name</td><td>@item.Subcategory.Name</td><td>@item.Price.ToString("0.00") zł</td><td>@item.SalePrice?.ToString("0.00")</td>
+        <td><a asp-action="Edit" asp-route-id="@item.Id">Edytuj</a> |
+        <a asp-action="Details" asp-route-id="@item.Id">Szczegóły</a> |
+        <a asp-action="Delete" asp-route-id="@item.Id">Usuń</a></td></tr>
+    }
+    </tbody>
+</table>
