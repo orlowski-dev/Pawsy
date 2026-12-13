@@ -1,0 +1,37 @@
+<footer class="site-footer" aria-label="Stopka Pawsy">
+    <div class="site-footer__inner">
+        <div class="site-footer__brand">
+            <a class="site-footer__logo" asp-controller="Home" asp-action="Index" aria-label="Pawsy — strona główna">
+                <img src="~/icons/logo.svg" alt="" width="28" height="28" />
+                <span>Pawsy</span>
+            </a>
+            <p>Karmy, zabawki i akcesoria dla Twojego pupila — wszystko w jednym miejscu.</p>
+        </div>
+
+        <nav class="site-footer__nav" aria-label="Kategorie produktów">
+            <h2>Kategorie</h2>
+            <ul>
+                <li><a asp-controller="Product" asp-action="Index" asp-route-category="pies">Dla psów</a></li>
+                <li><a asp-controller="Product" asp-action="Index" asp-route-category="kot">Dla kotów</a></li>
+                <li><a asp-controller="Product" asp-action="Index" asp-route-category="ptaki">Dla ptaków</a></li>
+                <li><a asp-controller="Product" asp-action="Index" asp-route-category="rybki">Dla rybek</a></li>
+                <li><a asp-controller="Product" asp-action="Index" asp-route-promotions="true">Promocje</a></li>
+            </ul>
+        </nav>
+
+        <nav class="site-footer__nav" aria-label="Przydatne linki">
+            <h2>Twoje zakupy</h2>
+            <ul>
+                <li><a asp-controller="Product" asp-action="Index">Wszystkie produkty</a></li>
+                <li><a asp-controller="Favorites" asp-action="Index">Ulubione</a></li>
+                <li><a asp-controller="Cart" asp-action="Index">Koszyk</a></li>
+                <li><a asp-controller="UserProfile" asp-action="Index">Moje konto</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="site-footer__bottom">
+        <span>© @DateTime.UtcNow.Year Pawsy</span>
+        <span>Projekt sklepu internetowego</span>
+    </div>
+</footer>

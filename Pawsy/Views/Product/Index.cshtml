@@ -1,7 +1,10 @@
 @model IEnumerable<Pawsy.Models.Product>
 
 @{
-    ViewData["Title"] = "Katalog produktów";
+    var searchTerm = (ViewBag.SearchTerm as string) ?? string.Empty;
+    var promotionsOnly = string.Equals(Context.Request.Query["promotions"].ToString(), "true",
+StringComparison.OrdinalIgnoreCase);
+    ViewData["Title"] = promotionsOnly ? "Promocje" : "Katalog produktów";
 
     var selectedCategory = Context.Request.Query["category"]
         .ToString()
@@ -21,35 +24,6 @@
         .ToList();
 }
 
-<link rel="stylesheet" href="~/css/products.css" asp-append-version="true" />
-<style>
-    .product-image>.product-details-link {
-        display: block;
-        width: 100%;
-        height: 100%;
-    }
-
-    .product-image>.product-details-link img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-    }
-
-    .product-name-link {
-        color: inherit;
-        text-decoration: none;
-    }
-
-    .product-name-link:hover {
-        color: #ff6a00;
-    }
-
-    .product-name-link:focus-visible,
-    .product-details-link:focus-visible {
-        outline: 2px solid #ff6a00;
-        outline-offset: 3px;
-    }
-</style>
 
 <section class="catalog">
 
@@ -63,7 +37,15 @@
         </p>
 
         <h1>
-            @if (string.IsNullOrEmpty(selectedCategory))
+            @if (!string.IsNullOrWhiteSpace(searchTerm))
+            {
+                <text>Wyniki wyszukiwania: „@searchTerm”</text>
+            }
+            else if (promotionsOnly)
+            {
+                <text>Aktualne promocje</text>
+            }
+            else if (string.IsNullOrEmpty(selectedCategory))
             {
                 <text>Wszystko dla Twojego pupila</text>
             }
@@ -80,39 +62,44 @@
 
         
         <aside class="catalog-filters">
+            <details class="catalog-filter-details" id="catalog-filter-details">
+                <summary class="catalog-filter-summary">
+                    <span>Filtruj produkty</span>
+                    <span class="catalog-filter-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="catalog-filter-body">
 
-            <h2>Filtruj produkty</h2>
+                    <fieldset class="filter-section">
+                        <legend>Podkategorie</legend>
 
-            <fieldset class="filter-section">
-                <legend>Podkategorie</legend>
+                        <label class="filter-option">
+                            <input type="checkbox" id="all-subcategories" checked />
+                            Wszystkie podkategorie
+                        </label>
 
-                <label class="filter-option">
-                    <input type="checkbox" id="all-subcategories" checked />
-                    Wszystkie podkategorie
-                </label>
+                        @foreach (var subcategory in subcategories)
+                        {
+                            <label class="filter-option">
+                                <input type="checkbox" name="subcategory" value="@subcategory" />
 
-                @foreach (var subcategory in subcategories)
-                {
-                    <label class="filter-option">
-                        <input type="checkbox" name="subcategory" value="@subcategory" />
+                                @subcategory
+                            </label>
+                        }
+                    </fieldset>
 
-                        @subcategory
-                    </label>
-                }
-            </fieldset>
+                    <div class="filter-section">
+                        <label for="max-price">
+                            Maksymalna cena
+                        </label>
 
-            <div class="filter-section">
-                <label for="max-price">
-                    Maksymalna cena
-                </label>
+                        <input type="number" id="max-price" min="0" step="1" placeholder="np. 150" />
+                    </div>
 
-                <input type="number" id="max-price" min="0" step="1" placeholder="np. 150" />
-            </div>
-
-            <button type="button" id="clear-filters" class="clear-filters">
-                Wyczyść filtry
-            </button>
-
+                    <button type="button" id="clear-filters" class="clear-filters">
+                        Wyczyść filtry
+                    </button>
+                </div>
+            </details>
         </aside>
 
 
@@ -139,95 +126,7 @@
 
                 @foreach (var product in products)
                 {
-                    var image = product.Images.FirstOrDefault();
-
-                    var imagePath = string.IsNullOrWhiteSpace(image)
-                        ? "/images/products/placeholder.png"
-                        : image;
-
-                    var price = product.OnSale
-                        ? product.SalePrice!.Value
-                        : product.Price;
-
-                    
-                    <article class="product-card" data-product-id="@product.Id" data-category="@product.Category.Name"
-                             data-subcategory="@product.Subcategory.Name"
-                             data-price="@price.ToString(System.Globalization.CultureInfo.InvariantCulture)"
-                             data-name="@product.Name">
-
-
-                        <div class="product-image">
-
-                            <a asp-controller="Product" asp-action="Details" asp-route-id="@product.Id"
-                               class="product-details-link" aria-label="Zobacz szczegóły: @product.Name">
-                                <img src="@imagePath" alt="@product.Name" loading="lazy"
-                                     onerror="this.onerror=null;this.src='/images/products/placeholder.png';" />
-                            </a>
-
-                            @if (product.OnSale)
-                            {
-                                <span class="sale-badge">Promocja</span>
-                            }
-                            <button type="button" class="favorite-btn" data-product-id="@product.Id"
-                                    aria-label="Dodaj @product.Name do ulubionych" aria-pressed="false"
-                                    title="Dodaj do ulubionych">
-
-                                <svg class="favorite-heart" xmlns="http://www.w3.org/2000/svg" width="22" height="22"
-                                     viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path
-                                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z" />
-                                </svg>
-                            </button>
-                        </div>
-
-                        <div class="product-info">
-
-                            <p class="product-category">
-                                @product.Subcategory.Name
-                            </p>
-
-                            <h3 class="product-name">
-                                <a asp-controller="Product" asp-action="Details" asp-route-id="@product.Id"
-                                   class="product-name-link">@product.Name</a>
-                            </h3>
-
-                            <div class="product-bottom">
-
-                                <div class="product-pricing">
-                                    @if (product.OnSale)
-                                    {
-                                        <span class="old-price">
-                                            @product.Price.ToString("0.00") zł
-                                        </span>
-
-                                        <strong class="sale-price">
-                                            @product.SalePrice!.Value.ToString("0.00") zł
-                                        </strong>
-                                    }
-                                    else
-                                    {
-                                        <strong class="product-price">
-                                            @product.Price.ToString("0.00") zł
-                                        </strong>
-                                    }
-                                </div>
-
-                                <button type="button" class="add-to-cart" title="Dodaj do koszyka"
-                                        aria-label="Dodaj @product.Name do koszyka">
-
-                                    <span class="icon akar-icons--cart cart-icon" aria-hidden="true"></span>
-
-                                    <svg class="cart-check" xmlns="http://www.w3.org/2000/svg" width="22" height="22"
-                                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M20 6 9 17l-5-5" />
-                                    </svg>
-
-                                </button>
-                            </div>
-                        </div>
-                    </article>
+                    <partial name="_ProductCard" model="product" />
                 }
             </div>
 

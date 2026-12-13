@@ -1,0 +1,337 @@
+/* Pawsy: sekcje strony głównej. Klasy zgodne z Home/Index.cshtml. */
+.home-sections {
+  width: min(1200px, calc(100% - 32px));
+  margin: 0 auto;
+  padding-bottom: 30px;
+  font-family: "Albert Sans", sans-serif;
+}
+.home-promotions {
+  width: min(1200px, calc(100% - 32px));
+  margin: 32px auto 38px;
+  font-family: "Albert Sans", sans-serif;
+}
+/* Jeśli sekcja jest już we wspólnym kontenerze, bez dodatkowego zwężania. */
+.home-sections .home-promotions {
+  width: 100%;
+}
+.home-section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.home-section-heading h2 {
+  font:
+    800 clamp(24px, 3vw, 32px)/1.2 "Bricolage Grotesque",
+    sans-serif;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+.home-section-heading a {
+  color: #ec7100;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.home-section-heading a:hover {
+  text-decoration: underline;
+}
+.home-categories {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.home-category {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  min-height: 160px;
+  border-radius: 17px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #fff9f3, #ffe4c5);
+  color: #161616;
+  text-decoration: none;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+.home-category:after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: -62px;
+  left: -15%;
+  width: 135%;
+  height: 110px;
+  background: #ffdca9;
+  border-radius: 50%;
+  transform: rotate(-8deg);
+}
+.home-category:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px #00000012;
+  color: #161616;
+}
+.home-category:focus-visible {
+  outline: 3px solid #f70;
+  outline-offset: 3px;
+}
+.home-category__name {
+  position: absolute;
+  z-index: 2;
+  left: 15px;
+  top: 14px;
+  font:
+    800 clamp(18px, 2.4vw, 25px)/1.1 "Bricolage Grotesque",
+    sans-serif;
+}
+.home-category img {
+  position: absolute;
+  height: 93%;
+  max-width: 80%;
+  object-fit: contain;
+  right: -8%;
+  bottom: -3%;
+}
+.home-category__emoji {
+  position: absolute;
+  right: 6%;
+  bottom: -6%;
+  font-size: clamp(72px, 12vw, 135px);
+  line-height: 1;
+}
+/* Osobny baner świąteczny — treść pozostaje w HTML (Razor), grafika jest dekoracyjna. */
+.home-promo-banner--holiday {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 465px;
+  margin: 30px 0 42px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #fae7cd;
+}
+.home-promo-banner--holiday .home-promo-banner__background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.home-promo-banner--holiday .home-promo-banner__background img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.home-promo-banner--holiday .home-promo-banner__copy {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: min(100%, 680px);
+  padding: 110px 24px 125px;
+  text-align: center;
+}
+.home-promo-banner--holiday .home-promo-banner__copy h2 {
+  font:
+    800 clamp(27px, 5vw, 48px)/1.07 "Bricolage Grotesque",
+    sans-serif;
+  letter-spacing: -0.035em;
+  margin: 0 0 13px;
+  color: #24201c;
+  text-shadow: 0 0 50px #fae5c9;
+}
+.home-promo-banner--holiday .home-promo-banner__copy h2 span {
+  color: #e96305;
+}
+.home-promo-banner--holiday .home-promo-banner__copy p {
+  margin: 0 auto 19px;
+  max-width: 34rem;
+  font-size: clamp(13px, 1.5vw, 16px);
+  line-height: 1.5;
+  color: #42352b;
+}
+.home-promo-banner--holiday .home-promo-banner__copy a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 23px;
+  border-radius: 999px;
+  background: #f37400;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.home-promo-banner--holiday .home-promo-banner__copy a:hover {
+  background: #d65e00;
+  color: #fff;
+}
+.home-promo-banner--holiday .home-promo-banner__copy a:focus-visible {
+  outline: 3px solid #24201c;
+  outline-offset: 3px;
+}
+.home-products-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.home-products-empty {
+  padding: 24px;
+  background: #fff7ee;
+  border-radius: 12px;
+}
+.home-benefits {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  border-radius: 15px;
+  margin: 36px 0 8px;
+  padding: 20px;
+  background: #fff8f1;
+}
+.home-benefits > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+.home-benefits span {
+  font-size: 26px;
+}
+.home-footer {
+  margin-top: 32px;
+  padding: 30px 18px 16px;
+  background: #202020;
+  color: #fff;
+  font-family: "Albert Sans", sans-serif;
+}
+.home-footer__inner {
+  width: min(1200px, 100%);
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+}
+.home-footer__inner h2 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+.home-footer__inner h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+.home-footer__inner a {
+  display: block;
+  color: #ddd;
+  text-decoration: none;
+  margin: 6px 0;
+  font-size: 14px;
+}
+.home-footer__inner a:hover {
+  color: #ffa502;
+}
+.home-footer__inner p {
+  font-size: 13px;
+  color: #ccc;
+}
+.home-footer__bottom {
+  width: min(1200px, 100%);
+  border-top: 1px solid #555;
+  padding-top: 14px;
+  margin: 20px auto 0;
+  color: #bbb;
+  font-size: 12px;
+}
+@media (min-width: 800px) {
+  .home-sections {
+    width: min(1200px, calc(100% - 48px));
+  }
+  .home-promotions {
+    width: min(1200px, calc(100% - 48px));
+    margin: 40px auto 45px;
+  }
+  .home-sections .home-promotions {
+    width: 100%;
+  }
+  .home-categories {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .home-category {
+    min-height: 170px;
+  }
+  .home-products-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .home-benefits {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .home-footer__inner {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-category {
+    transition: none;
+  }
+}
+
+/* Bardzo wąskie telefony — odstępy w siatce. Wygląd kart: products.css. */
+@media (max-width: 420px) {
+  .home-products-grid {
+    gap: 10px;
+  }
+}
+
+@media (min-width: 768px) {
+  .home-promo-banner--holiday {
+    min-height: 410px;
+  }
+  .home-promo-banner--holiday .home-promo-banner__copy {
+    padding: 64px 32px;
+  }
+}
+@media (max-width: 420px) {
+  .home-promo-banner--holiday {
+    min-height: 430px;
+    border-radius: 16px;
+  }
+  .home-promo-banner--holiday .home-promo-banner__copy {
+    padding: 100px 16px 98px;
+  }
+  .home-promo-banner--holiday .home-promo-banner__copy h2 {
+    font-size: clamp(24px, 7vw, 30px);
+  }
+}
+/* Świąteczny baner — poprawa czytelności tekstu */
+
+.home-promo-banner__copy {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+
+  padding: 28px 36px;
+  border-radius: 24px;
+
+  background: rgba(255, 247, 235, 0.3);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.home-promo-banner__copy h2 {
+  color: #24201d;
+  text-shadow: 0 2px 8px rgba(255, 255, 255, 0.75);
+}
+
+.home-promo-banner__copy p {
+  color: #302b27;
+  text-shadow: 0 1px 5px rgba(255, 255, 255, 0.85);
+}

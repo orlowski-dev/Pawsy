@@ -75,48 +75,49 @@
               <legend>Sposób dostawy</legend>
               <label class="checkout-option">
                 <input type="radio" name="delivery" value="courier" checked />
-                <span><strong>Przesyłka kurierska</strong><small>Dostawa pod wskazany adres · 15,99 zł</small></span>
-              </label>
-              <label class="checkout-option">
-                <input type="radio" name="delivery" value="pickup" />
-                <span><strong>Odbiór osobisty</strong><small>Odbiór w sklepie · bezpłatnie</small></span>
-              </label>
-            </fieldset>
-            <fieldset class="checkout-option-group">
-              <legend>Metoda płatności</legend>
-              <label class="checkout-option">
-                <input type="radio" name="payment" value="on-delivery" checked />
-                <span><strong>Płatność przy odbiorze</strong><small>Kurierowi lub w sklepie, zależnie od sposobu
-                  dostawy</small></span>
+                <span><strong>Przesyłka kurierska</strong><small>Dostawa pod wskazany adres · 15,99 zł lub gratis od 200
+                  zł</small></span>
+                </label>
+                <label class="checkout-option">
+                  <input type="radio" name="delivery" value="pickup" />
+                  <span><strong>Odbiór osobisty</strong><small>Odbiór w sklepie · bezpłatnie</small></span>
                 </label>
               </fieldset>
-              <label class="checkout-field checkout-note-field">Uwagi do zamówienia <span
-                class="checkout-optional">(opcjonalnie)</span>
-                <textarea name="note" maxlength="500" rows="3" placeholder="Np. informacje dotyczące dostawy"></textarea>
+              <fieldset class="checkout-option-group">
+                <legend>Metoda płatności</legend>
+                <label class="checkout-option">
+                  <input type="radio" name="payment" value="on-delivery" checked />
+                  <span><strong>Płatność przy odbiorze</strong><small>Kurierowi lub w sklepie, zależnie od sposobu
+                    dostawy</small></span>
+                  </label>
+                </fieldset>
+                <label class="checkout-field checkout-note-field">Uwagi do zamówienia <span
+                  class="checkout-optional">(opcjonalnie)</span>
+                  <textarea name="note" maxlength="500" rows="3" placeholder="Np. informacje dotyczące dostawy"></textarea>
+                </label>
+              </section>
+
+              <label class="checkout-consent">
+                <input type="checkbox" name="confirmedData" required />
+                <span>Potwierdzam poprawność podanych danych i zapoznałem(-am) się z podsumowaniem zamówienia.</span>
               </label>
-            </section>
+              <small id="checkout-consent-error" class="checkout-error" role="alert"></small>
+              <p class="checkout-form-message" id="checkout-form-message" role="alert" hidden></p>
+              <button class="checkout-button checkout-button--primary checkout-submit" type="submit">Złóż zamówienie <span
+                aria-hidden="true">→</span></button>
+                <a class="checkout-back" asp-controller="Cart" asp-action="Index">‹ Wróć do koszyka</a>
+              </form>
 
-            <label class="checkout-consent">
-              <input type="checkbox" name="confirmedData" required />
-              <span>Potwierdzam poprawność podanych danych i zapoznałem(-am) się z podsumowaniem zamówienia.</span>
-            </label>
-            <small id="checkout-consent-error" class="checkout-error" role="alert"></small>
-            <p class="checkout-form-message" id="checkout-form-message" role="alert" hidden></p>
-            <button class="checkout-button checkout-button--primary checkout-submit" type="submit">Złóż zamówienie <span
-              aria-hidden="true">→</span></button>
-              <a class="checkout-back" asp-controller="Cart" asp-action="Index">‹ Wróć do koszyka</a>
-            </form>
-
-            <aside class="checkout-summary checkout-panel" aria-label="Podsumowanie koszyka">
-              <h2>Twoje zamówienie</h2>
-              <div id="checkout-items" class="checkout-order-items"></div>
-              <div class="checkout-summary-row"><span>Produkty (<span id="checkout-count">0</span> szt.)</span><strong
-                id="checkout-subtotal">0,00 zł</strong></div>
-                <div class="checkout-summary-row"><span>Dostawa</span><strong id="checkout-delivery-cost">15,99 zł</strong>
+              <aside class="checkout-summary checkout-panel" aria-label="Podsumowanie koszyka">
+                <h2>Twoje zamówienie</h2>
+                <div id="checkout-items" class="checkout-order-items"></div>
+                <div class="checkout-summary-row"><span>Produkty (<span id="checkout-count">0</span> szt.)</span><strong
+                  id="checkout-subtotal">0,00 zł</strong></div>
+                  <div class="checkout-summary-row"><span>Dostawa</span><strong id="checkout-delivery-cost">15,99 zł</strong>
+                  </div>
+                  <div class="checkout-summary-row checkout-summary-total"><strong>Do zapłaty</strong><strong
+                    id="checkout-total">0,00 zł</strong></div>
+                  </aside>
                 </div>
-                <div class="checkout-summary-row checkout-summary-total"><strong>Do zapłaty</strong><strong
-                  id="checkout-total">0,00 zł</strong></div>
-                </aside>
               </div>
-            </div>
-          </section>
+            </section>

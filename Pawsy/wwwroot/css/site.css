@@ -2,6 +2,8 @@
 
 :root {
   --bg-color: #fff;
+  /* Wysokość nagłówka: punkt odniesienia dla układów pełnoekranowych. */
+  --header-h: 68px;
   --text-color: #000;
   --icon-button-hover: #ebebeb;
   --transition: 0.13s ease-in-out;
@@ -11,9 +13,13 @@
 }
 * {
   box-sizing: border-box;
-  outline: none !important;
   font-family: "Albert Sans", sans-serif;
   font-optical-sizing: auto;
+}
+
+:where(a, button, input, textarea, select):focus-visible {
+  outline: 2px solid #e87700;
+  outline-offset: 3px;
 }
 
 body {
@@ -99,16 +105,33 @@ body {
   inset: 0;
   background-color: var(--bg-color);
   transform: translateX(100%);
-  transition: transform var(--transition);
+  visibility: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transition:
+    transform var(--transition),
+    visibility 0s linear 0.13s;
   z-index: 11;
 }
 
 .nav-header .content {
+  max-width: none;
+  padding: 24px;
   display: flex;
   flex-flow: column;
   gap: 48px;
   justify-content: center;
   align-items: flex-start;
+}
+
+.nav-header.is-open {
+  transform: translateX(0);
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+body.nav-open {
+  overflow: hidden;
 }
 
 .nav-header .close-menu-area {
@@ -149,28 +172,6 @@ body {
   display: none;
 }
 
-.hero-image {
-  background-image: url("../images/hero-image-m.png");
-  height: calc(100dvh - 60px);
-  background-repeat: no-repeat;
-  background-position: bottom center;
-}
-
-.hero-text {
-  text-align: center;
-  padding: 10px 20px;
-}
-
-.hero-image .hero-text h1 {
-  display: inline-block;
-  font-family: var(--secondary-font);
-}
-
-.hero-text h2 {
-  font-size: 1em;
-  font-weight: 400;
-}
-
 .btn {
   display: none;
   background-color: var(--primary-color);
@@ -181,7 +182,11 @@ body {
   border-radius: 999px;
 }
 
-@media screen and (min-width: 800px) {
+@media screen and (min-width: 1100px) {
+  :root {
+    --header-h: 72px;
+  }
+
   #open-mobile-menu-btn,
   .nav-header .close-menu-area,
   #home-elem {
@@ -189,26 +194,39 @@ body {
   }
 
   .nav-header {
-    /* inset: unset; */
-    position: unset;
-    background-color: var(--bg-color);
-    transform: unset;
-    z-index: 11;
+    position: static;
+    inset: auto;
+    background-color: transparent;
+    transform: none;
+    visibility: visible;
+    overflow: visible;
+    transition: none;
+    z-index: auto;
   }
 
   .nav-header .content {
     display: flex;
     flex-flow: row-reverse;
+    gap: 0;
+    padding: 0;
   }
   .nav-header nav {
     display: flex;
     flex-flow: row;
-    gap: 24px;
+    align-items: center;
+    gap: 14px;
+    width: auto;
+  }
+  .nav-header .nav-elem {
+    width: auto;
+    flex: 0 0 auto;
   }
 
   .main-header .content .right {
     display: flex;
     align-items: center;
+    gap: 8px;
+    min-width: 0;
   }
   .label-search {
     display: block;
@@ -223,41 +241,8 @@ body {
   #site-search:hover {
     background-color: #fff;
   }
-  .hero-image {
-    margin: 0 auto;
-    background-image: url("../images/hero-image-md.png");
-    max-width: 1200px;
-    height: 50vh;
-    background-position: center;
-
-    position: relative;
-  }
 
   .m-only {
     display: none;
   }
-
-  .hero-text {
-    padding-left: 3em;
-    text-align: start;
-  }
-  .hero-btn {
-    display: block;
-    margin-top: 40px;
-  }
-  .hero-text h1 {
-    font-size: 2.2em;
-  }
-  .hero-text h2 {
-    font-weight: 400;
-    font-size: 1.2em;
-  }
-
-  .hero-btn {
-    padding: 10px 30px;
-    font-size: 20px;
-    font-size: 1.2em;
-  }
 }
-
-/* //dolozyc do nava gornego ikony z linkami z dolnego nava z kategoriami, ulubinymi i z profilem */

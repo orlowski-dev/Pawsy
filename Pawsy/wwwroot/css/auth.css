@@ -3,7 +3,9 @@
 }
 
 .auth-container {
-  height: calc(100dvh - 60px);
+  /* min-height zamiast height: formularz może urosnąć przy klawiaturze ekranowej. */
+  min-height: calc(100vh - var(--header-h, 68px));
+  min-height: calc(100dvh - var(--header-h, 68px));
   width: 100%;
 }
 
@@ -71,7 +73,8 @@ input[type="submit"].pill {
   padding: 0;
 }
 
-a {
+/* Kolor linków tylko na stronach logowania i rejestracji. */
+.auth-container a {
   color: var(--primary-color);
 }
 

@@ -1,0 +1,60 @@
+@model Pawsy.Models.Product
+@{
+    var image = Model.Images.FirstOrDefault();
+    var imagePath = string.IsNullOrWhiteSpace(image) ? "/images/products/placeholder.png" : image;
+    var hasSale = Model.SalePrice.HasValue && Model.SalePrice.Value > 0 && Model.SalePrice.Value < Model.Price;
+    var price = hasSale ? Model.SalePrice!.Value : Model.Price;
+    var priceInvariant = price.ToString(System.Globalization.CultureInfo.InvariantCulture);
+}
+<article class="product-card" data-product-id="@Model.Id" data-name="@Model.Name" data-category="@Model.Category.Name"
+         data-subcategory="@Model.Subcategory.Name" data-price="@priceInvariant">
+    <div class="product-image">
+        <a asp-controller="Product" asp-action="Details" asp-route-id="@Model.Id" class="home-product-link"
+           aria-label="Szczegóły produktu: @Model.Name">
+            <img src="@imagePath" alt="@Model.Name" loading="lazy"
+                 onerror="this.onerror=null;this.src='/images/products/placeholder.png';" />
+        </a>
+        @if (hasSale)
+        {
+            var percent = (int)Math.Round((Model.Price - price) / Model.Price * 100m, 0);
+            <span class="sale-badge">-@percent%</span>
+        }
+        <button type="button" class="favorite-btn" data-product-id="@Model.Id"
+                aria-label="Dodaj @Model.Name do ulubionych" aria-pressed="false" title="Dodaj do ulubionych">
+            <svg class="favorite-heart" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path
+                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z" />
+            </svg>
+        </button>
+    </div>
+    <div class="product-info">
+        <p class="product-category">@Model.Subcategory.Name</p>
+        <h3 class="product-name">
+            <a asp-controller="Product" asp-action="Details" asp-route-id="@Model.Id"
+               class="home-product-name-link">@Model.Name</a>
+        </h3>
+        <div class="product-bottom">
+            <div class="product-pricing">
+                @if (hasSale)
+                {
+                    <span class="old-price">@Model.Price.ToString("N2") zł</span>
+                    <strong class="sale-price">@price.ToString("N2") zł</strong>
+                }
+                else
+                {
+                    <strong class="product-price">@price.ToString("N2") zł</strong>
+                }
+            </div>
+            <button type="button" class="add-to-cart" title="Dodaj do koszyka"
+                    aria-label="Dodaj @Model.Name do koszyka">
+                <span class="icon akar-icons--cart cart-icon" aria-hidden="true"></span>
+                <svg class="cart-check" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                </svg>
+            </button>
+        </div>
+    </div>
+</article>

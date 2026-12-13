@@ -11,7 +11,8 @@
   box-sizing: border-box;
 }
 .checkout-page {
-  min-height: calc(100vh - 90px);
+  min-height: calc(100vh - var(--header-h, 68px));
+  min-height: calc(100dvh - var(--header-h, 68px));
   background: #fff;
   color: var(--co-ink);
   font-family: "Albert Sans", Arial, sans-serif;
@@ -585,7 +586,8 @@
   display: none;
 }
 .checkout-page--confirmation {
-  min-height: calc(100vh - 90px);
+  min-height: calc(100vh - var(--header-h, 68px));
+  min-height: calc(100dvh - var(--header-h, 68px));
 }
 .checkout-confirmation-stats {
   background: #fff;

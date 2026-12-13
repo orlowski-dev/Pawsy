@@ -1,13 +1,106 @@
-﻿@{
+@model Pawsy.Models.HomeViewModel
+@{
     ViewData["Title"] = "Strona główna";
 }
 
-<div class="hero-image">
-    <div class="hero-text">
-        <h1>Karma i akcesoria<br>dla Twojego pupila</>
-        </h1>
-        <h2>Wszystko czego potrzebuje Twój pies i kot<br>w jednym miejscu</>
-        </h2>
-        <button class="hero-btn btn">Zobacz produkty</button>
+<section class="home-carousel" aria-label="Oferty i kategorie Pawsy" aria-roledescription="karuzela" id="home-carousel">
+    <div class="home-carousel__slides" id="home-carousel-slides">
+        <article class="home-carousel__slide home-carousel__slide--hero is-active" id="home-slide-1"
+                 aria-label="Slajd 1 z 3" aria-hidden="false">
+            <div class="home-carousel__copy">
+                <h1>Karma i akcesoria<br />dla Twojego pupila</h1>
+                <p>Wszystko, czego potrzebuje Twój pies i kot, w jednym miejscu.</p>
+                <a class="home-carousel__cta" asp-controller="Product" asp-action="Index">Zobacz produkty</a>
+            </div>
+        </article>
+
+        <article class="home-carousel__slide home-carousel__slide--promo" id="home-slide-2" aria-label="Slajd 2 z 3"
+                 aria-hidden="true" inert>
+            <div class="home-carousel__copy">
+                <p class="home-carousel__eyebrow">Pawsy poleca</p>
+                <h2>Prrromocje dla<br />Twojego pupila</h2>
+                <p>Wybrane produkty w niższych cenach.</p>
+                <a class="home-carousel__cta" asp-controller="Product" asp-action="Index"
+                   asp-route-promotions="true">Zobacz promocje</a>
+            </div>
+            <span class="home-carousel__discount" aria-hidden="true">%</span>
+            <img class="home-carousel__pet home-carousel__pet--cat" src="~/images/banners/kotek-wloczka.png" width="848"
+                 height="636" alt="Kotek bawiący się pomarańczowym kłębkiem włóczki" loading="lazy" decoding="async" />
+        </article>
+
+        <article class="home-carousel__slide home-carousel__slide--walk" id="home-slide-3" aria-label="Slajd 3 z 3"
+                 aria-hidden="true" inert>
+            <div class="home-carousel__copy">
+                <p class="home-carousel__eyebrow">Akcesoria dla psa</p>
+                <h2>Gotowi na<br />wspólny spacer?</h2>
+                <p>Wygodne akcesoria na każdą przygodę z pupilem.</p>
+                <a class="home-carousel__cta" asp-controller="Product" asp-action="Index"
+                   asp-route-category="pies">Zobacz akcesoria</a>
+            </div>
+            <img class="home-carousel__pet home-carousel__pet--harness" src="~/images/products/szelki-1.png"
+                 width="1536" height="1024" alt="Pomarańczowo-czarne szelki dla psa" loading="lazy" decoding="async" />
+        </article>
     </div>
+
+    <button class="home-carousel__arrow home-carousel__arrow--prev" type="button" data-carousel-prev
+            aria-label="Poprzedni slajd" aria-controls="home-carousel-slides">
+        <span aria-hidden="true">‹</span>
+    </button>
+    <button class="home-carousel__arrow home-carousel__arrow--next" type="button" data-carousel-next
+            aria-label="Następny slajd" aria-controls="home-carousel-slides">
+        <span aria-hidden="true">›</span>
+    </button>
+
+    <div class="home-carousel__dots" aria-label="Wybierz baner">
+        <button type="button" class="home-carousel__dot is-active" data-carousel-dot="0" aria-label="Pokaż baner 1"
+                aria-current="true" aria-controls="home-slide-1"></button>
+        <button type="button" class="home-carousel__dot" data-carousel-dot="1" aria-label="Pokaż baner 2"
+                aria-controls="home-slide-2"></button>
+        <button type="button" class="home-carousel__dot" data-carousel-dot="2" aria-label="Pokaż baner 3"
+                aria-controls="home-slide-3"></button>
+    </div>
+    <p class="sr-only" id="home-carousel-status" aria-live="polite" aria-atomic="true"></p>
+</section>
+
+<div class="home-sections">
+    <section class="home-promo-banner home-promo-banner--holiday" aria-labelledby="home-promo-banner-title">
+        <picture class="home-promo-banner__background" aria-hidden="true">
+            <source media="(max-width: 767px)" srcset="~/images/banners/promocje-swieta-mobile.webp" />
+            <img src="~/images/banners/promocje-swieta-desktop.webp"
+                 width="1600" height="680" alt="" loading="lazy" decoding="async" />
+        </picture>
+        <div class="home-promo-banner__copy">
+            <h2 id="home-promo-banner-title">Świąteczne <span>prrromocje</span><br />dla Twojego pupila!</h2>
+            <p>Sprawdź świąteczne okazje na karmy, zabawki i akcesoria.</p>
+            <a asp-controller="Product" asp-action="Index" asp-route-promotions="true">
+                Sprawdź promocje
+            </a>
+        </div>
+    </section>
+    <section class="home-promotions home-section" aria-labelledby="home-promotions-title">
+        <div class="home-section-heading home-section__heading">
+            <h2 id="home-promotions-title">Aktualne promocje</h2>
+            <a asp-controller="Product" asp-action="Index" asp-route-promotions="true">
+                Zobacz wszystkie promocje
+            </a>
+        </div>
+
+        @if (Model.Promotions.Any())
+        {
+            <div class="home-products-grid home-products">
+                @foreach (var product in Model.Promotions)
+                {
+                    <partial name="_ProductCard" model="product" />
+                }
+            </div>
+        }
+        else
+        {
+            <p class="home-products-empty">Aktualnie brak produktów w promocji.</p>
+        }
+    </section>
 </div>
+
+@section Scripts {
+    <script src="~/js/home-carousel.js" asp-append-version="true"></script>
+}
