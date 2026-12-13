@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="~/css/products.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/home-section.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/header-search.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/footer.css" asp-append-version="true" />
 </head>
 
 <body>
@@ -75,7 +76,8 @@
                         </nav>
                     </div>
                 </div>
-                <form class="header-search" id="header-search-form" method="get" asp-controller="Product" asp-action="Index" role="search">
+                <form class="header-search" id="header-search-form" method="get" asp-controller="Product"
+                      asp-action="Index" role="search">
                     <label for="site-search" class="label-search">Wyszukaj:</label>
                     <input type="search" id="site-search" name="search" placeholder="Nazwa produktu…" maxlength="100"
                            value="@(Context.Request.Query["search"].ToString())" autocomplete="off" />
@@ -90,7 +92,8 @@
                     <span class="icon akar-icons--cart" aria-hidden="true"></span>
                     <span class="shop-header-count" id="cart-header-count" hidden>0</span>
                 </a>
-                <button type="button" class="icon-button" id="open-mobile-menu-btn" aria-controls="site-nav" aria-expanded="false">
+                <button type="button" class="icon-button" id="open-mobile-menu-btn" aria-controls="site-nav"
+                        aria-expanded="false">
                     <span class="sr-only">Otwórz menu</span>
                     <span class="icon lucide--menu" aria-hidden="true"></span>
                 </button>
@@ -101,6 +104,7 @@
     <main>
         @RenderBody()
     </main>
+    <partial name="_Footer" />
     <script src="~/js/checkout.js" asp-append-version="true"></script>
     <script src="~/js/nav-header.js" asp-append-version="true"></script>
     <script src="~/js/header-search.js" asp-append-version="true"></script>
