@@ -63,6 +63,20 @@
 </section>
 
 <div class="home-sections">
+    <section class="home-promo-banner home-promo-banner--holiday" aria-labelledby="home-promo-banner-title">
+        <picture class="home-promo-banner__background" aria-hidden="true">
+            <source media="(max-width: 767px)" srcset="~/images/banners/promocje-swieta-mobile.webp" />
+            <img src="~/images/banners/promocje-swieta-desktop.webp"
+                 width="1600" height="680" alt="" loading="lazy" decoding="async" />
+        </picture>
+        <div class="home-promo-banner__copy">
+            <h2 id="home-promo-banner-title">Świąteczne <span>prrromocje</span><br />dla Twojego pupila!</h2>
+            <p>Sprawdź świąteczne okazje na karmy, zabawki i akcesoria.</p>
+            <a asp-controller="Product" asp-action="Index" asp-route-promotions="true">
+                Sprawdź promocje
+            </a>
+        </div>
+    </section>
     <section class="home-promotions home-section" aria-labelledby="home-promotions-title">
         <div class="home-section-heading home-section__heading">
             <h2 id="home-promotions-title">Aktualne promocje</h2>

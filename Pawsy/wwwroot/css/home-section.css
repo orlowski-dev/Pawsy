@@ -102,81 +102,79 @@
   font-size: clamp(72px, 12vw, 135px);
   line-height: 1;
 }
-.home-promo-banner {
+/* Osobny baner świąteczny — treść pozostaje w HTML (Razor), grafika jest dekoracyjna. */
+.home-promo-banner--holiday {
   position: relative;
+  isolation: isolate;
   display: grid;
-  align-items: center;
-  grid-template-columns: 1fr;
-  min-height: 360px;
+  place-items: center;
+  min-height: 465px;
+  margin: 30px 0 42px;
   overflow: hidden;
-  border-radius: 18px;
-  background: linear-gradient(135deg, #fffaf5, #ffe9d6);
-  margin: 28px 0 36px;
+  border-radius: 20px;
+  background: #fae7cd;
 }
-.home-promo-banner:after {
-  content: "";
+.home-promo-banner--holiday .home-promo-banner__background {
   position: absolute;
-  left: 23%;
-  bottom: -22%;
-  background: #ffdfaf;
+  inset: 0;
+  z-index: -1;
+  display: block;
   width: 100%;
-  height: 45%;
-  border-radius: 50%;
-  transform: rotate(-8deg);
+  height: 100%;
 }
-.home-promo-banner__copy {
+.home-promo-banner--holiday .home-promo-banner__background img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.home-promo-banner--holiday .home-promo-banner__copy {
   position: relative;
-  z-index: 3;
-  padding: 24px 24px 178px;
+  z-index: 1;
+  box-sizing: border-box;
+  width: min(100%, 680px);
+  padding: 110px 24px 125px;
+  text-align: center;
 }
-.home-promo-banner__copy h2 {
+.home-promo-banner--holiday .home-promo-banner__copy h2 {
   font:
-    800 clamp(29px, 5vw, 44px)/1.05 "Bricolage Grotesque",
+    800 clamp(27px, 5vw, 48px)/1.07 "Bricolage Grotesque",
     sans-serif;
   letter-spacing: -0.035em;
-  margin: 0 0 12px;
+  margin: 0 0 13px;
+  color: #24201c;
+  text-shadow: 0 0 50px #fae5c9;
 }
-.home-promo-banner__copy h2 span {
-  color: #f06b0a;
+.home-promo-banner--holiday .home-promo-banner__copy h2 span {
+  color: #e96305;
 }
-.home-promo-banner__copy p {
-  margin: 0 0 18px;
+.home-promo-banner--holiday .home-promo-banner__copy p {
+  margin: 0 auto 19px;
+  max-width: 34rem;
+  font-size: clamp(13px, 1.5vw, 16px);
+  line-height: 1.5;
+  color: #42352b;
 }
-.home-promo-banner__copy a {
+.home-promo-banner--holiday .home-promo-banner__copy a {
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   padding: 12px 23px;
-  color: #fff;
-  background: #ff7800;
   border-radius: 999px;
+  background: #f37400;
+  color: #fff;
   font-weight: 700;
   text-decoration: none;
 }
-.home-promo-banner__copy a:hover {
-  background: #db6600;
-}
-.home-promo-banner__art img {
-  position: absolute;
-  z-index: 2;
-  right: 0;
-  bottom: 0;
-  width: min(80%, 460px);
-  max-height: 57%;
-  object-fit: contain;
-  object-position: right bottom;
-}
-.home-promo-banner__tag {
-  position: absolute;
-  right: 6%;
-  top: 34%;
-  z-index: 2;
-  background: #ff6509;
+.home-promo-banner--holiday .home-promo-banner__copy a:hover {
+  background: #d65e00;
   color: #fff;
-  font:
-    800 40px/1 "Bricolage Grotesque",
-    sans-serif;
-  padding: 10px 17px;
-  border-radius: 12px;
-  transform: rotate(-13deg);
+}
+.home-promo-banner--holiday .home-promo-banner__copy a:focus-visible {
+  outline: 3px solid #24201c;
+  outline-offset: 3px;
 }
 .home-products-grid {
   display: grid;
@@ -268,28 +266,12 @@
   .home-category {
     min-height: 170px;
   }
-  .home-promo-banner {
-    grid-template-columns: 1fr 1fr;
-    min-height: 290px;
-  }
-  .home-promo-banner__copy {
-    padding: 35px 52px;
-  }
-  .home-promo-banner__art img {
-    max-height: 100%;
-    width: 55%;
-    right: 0;
-  }
-  .home-promo-banner__tag {
-    right: 43%;
-    top: 34%;
-  }
   .home-products-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
   }
 
-.home-benefits {
+  .home-benefits {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .home-footer__inner {
@@ -307,4 +289,49 @@
   .home-products-grid {
     gap: 10px;
   }
+}
+
+@media (min-width: 768px) {
+  .home-promo-banner--holiday {
+    min-height: 410px;
+  }
+  .home-promo-banner--holiday .home-promo-banner__copy {
+    padding: 64px 32px;
+  }
+}
+@media (max-width: 420px) {
+  .home-promo-banner--holiday {
+    min-height: 430px;
+    border-radius: 16px;
+  }
+  .home-promo-banner--holiday .home-promo-banner__copy {
+    padding: 100px 16px 98px;
+  }
+  .home-promo-banner--holiday .home-promo-banner__copy h2 {
+    font-size: clamp(24px, 7vw, 30px);
+  }
+}
+/* Świąteczny baner — poprawa czytelności tekstu */
+
+.home-promo-banner__copy {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+
+  padding: 28px 36px;
+  border-radius: 24px;
+
+  background: rgba(255, 247, 235, 0.3);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.home-promo-banner__copy h2 {
+  color: #24201d;
+  text-shadow: 0 2px 8px rgba(255, 255, 255, 0.75);
+}
+
+.home-promo-banner__copy p {
+  color: #302b27;
+  text-shadow: 0 1px 5px rgba(255, 255, 255, 0.85);
 }
