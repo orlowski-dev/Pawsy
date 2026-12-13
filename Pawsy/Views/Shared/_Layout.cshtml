@@ -12,7 +12,9 @@
     <link rel="stylesheet" href="~/css/auth.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/shop.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/checkout.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/products.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/home-section.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/header-search.css" asp-append-version="true" />
 </head>
 
 <body>
@@ -54,7 +56,7 @@
                                 <span class="icon lucide--fish" aria-hidden="true"></span>
                                 <span>rybki</span>
                             </a>
-                            <a asp-controller="Home" asp-action="Index" class="nav-elem active">
+                            <a asp-controller="Product" asp-action="Index" asp-route-promotions="true" class="nav-elem">
                                 <span class="icon lucide--percent" aria-hidden="true"></span>
                                 <span>promocje</span>
                             </a>
@@ -73,12 +75,15 @@
                         </nav>
                     </div>
                 </div>
-                <label for="site-search" class="label-search">Wyszukaj:</label>
-                <input type="search" id="site-search" name="search" />
-                <button class="icon-button" id="search-btn">
-                    <span class="sr-only">Wyszukaj w sklepie</span>
-                    <span class="icon lucide--search" aria-hidden="true"></span>
-                </button>
+                <form class="header-search" id="header-search-form" method="get" asp-controller="Product" asp-action="Index" role="search">
+                    <label for="site-search" class="label-search">Wyszukaj:</label>
+                    <input type="search" id="site-search" name="search" placeholder="Nazwa produktu…" maxlength="100"
+                           value="@(Context.Request.Query["search"].ToString())" autocomplete="off" />
+                    <button class="icon-button" id="search-btn" type="submit" aria-label="Wyszukaj produkty"
+                            aria-controls="site-search" aria-expanded="false">
+                        <span class="icon lucide--search" aria-hidden="true"></span>
+                    </button>
+                </form>
                 <a asp-controller="Cart" asp-action="Index" class="icon-button cart-nav-link"
                    aria-label="Przejdź do koszyka">
 
@@ -98,6 +103,7 @@
     </main>
     <script src="~/js/checkout.js" asp-append-version="true"></script>
     <script src="~/js/nav-header.js" asp-append-version="true"></script>
+    <script src="~/js/header-search.js" asp-append-version="true"></script>
     <script src="~/js/shop.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>

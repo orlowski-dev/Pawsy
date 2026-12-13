@@ -1,0 +1,58 @@
+/* Search in the shared Pawsy header; does not change navigation breakpoints. */
+.header-search {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* The existing site.css hides #site-search below 1100px. Reveal it only while searching. */
+@media (max-width: 1099px) {
+  .header-search.is-open #site-search {
+    display: block;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 12px;
+    right: 12px;
+    z-index: 20;
+    width: calc(100% - 24px);
+    max-width: none;
+    min-height: 46px;
+    margin: 0;
+    padding: 10px 14px;
+    border: 1px solid #aaa;
+    border-radius: 9px;
+    background: #fff;
+    color: #161616;
+    box-shadow: 0 7px 22px rgb(0 0 0 / 15%);
+  }
+}
+
+@media (min-width: 1100px) {
+  .header-search #site-search {
+    min-width: 0;
+  }
+}
+
+/* Poprawka: po przeniesieniu lupy do <form> trzy kontrolki
+   muszą pozostawać w jednym rzędzie także poniżej 1100 px.
+   site.css ustawia flex na .right dopiero dla desktopu. */
+.main-header > .content > .right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+  flex: 0 0 auto;
+}
+
+.main-header > .content > .right > .header-search,
+.main-header > .content > .right > .cart-nav-link,
+.main-header > .content > .right > #open-mobile-menu-btn {
+  flex-shrink: 0;
+}
+
+.header-search {
+  margin: 0;
+}

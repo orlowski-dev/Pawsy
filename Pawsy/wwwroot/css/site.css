@@ -2,6 +2,8 @@
 
 :root {
   --bg-color: #fff;
+  /* Wysokość nagłówka: punkt odniesienia dla układów pełnoekranowych. */
+  --header-h: 68px;
   --text-color: #000;
   --icon-button-hover: #ebebeb;
   --transition: 0.13s ease-in-out;
@@ -170,28 +172,6 @@ body.nav-open {
   display: none;
 }
 
-.hero-image {
-  background-image: url("../images/hero-image-m.png");
-  height: calc(100dvh - 60px);
-  background-repeat: no-repeat;
-  background-position: bottom center;
-}
-
-.hero-text {
-  text-align: center;
-  padding: 10px 20px;
-}
-
-.hero-image .hero-text h1 {
-  display: inline-block;
-  font-family: var(--secondary-font);
-}
-
-.hero-text h2 {
-  font-size: 1em;
-  font-weight: 400;
-}
-
 .btn {
   display: none;
   background-color: var(--primary-color);
@@ -203,6 +183,10 @@ body.nav-open {
 }
 
 @media screen and (min-width: 1100px) {
+  :root {
+    --header-h: 72px;
+  }
+
   #open-mobile-menu-btn,
   .nav-header .close-menu-area,
   #home-elem {
@@ -257,41 +241,8 @@ body.nav-open {
   #site-search:hover {
     background-color: #fff;
   }
-  .hero-image {
-    margin: 0 auto;
-    background-image: url("../images/hero-image-md.png");
-    max-width: 1200px;
-    height: 50vh;
-    background-position: center;
-
-    position: relative;
-  }
 
   .m-only {
     display: none;
   }
-
-  .hero-text {
-    padding-left: 3em;
-    text-align: start;
-  }
-  .hero-btn {
-    display: block;
-    margin-top: 40px;
-  }
-  .hero-text h1 {
-    font-size: 2.2em;
-  }
-  .hero-text h2 {
-    font-weight: 400;
-    font-size: 1.2em;
-  }
-
-  .hero-btn {
-    padding: 10px 30px;
-    font-size: 20px;
-    font-size: 1.2em;
-  }
 }
-
-/* //dolozyc do nava gornego ikony z linkami z dolnego nava z kategoriami, ulubinymi i z profilem */

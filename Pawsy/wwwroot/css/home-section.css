@@ -183,78 +183,6 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
-.home-products-grid .product-card {
-  width: 100%;
-}
-.home-products-grid .product-image {
-  padding: 10px;
-}
-.home-products-grid .product-info {
-  padding: 12px;
-}
-.home-products-grid .product-name {
-  font-size: 14px;
-  margin-bottom: 12px;
-}
-.home-products-grid .product-category {
-  font-size: 11px;
-}
-.home-products-grid .product-price,
-.home-products-grid .sale-price {
-  font-size: 17px;
-}
-.home-products-grid .add-to-cart {
-  width: 36px;
-  height: 36px;
-  flex-shrink: 0;
-}
-.home-products-grid .home-product-link {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.home-products-grid .home-product-name-link {
-  text-decoration: none;
-  color: inherit;
-}
-.home-products-grid .home-product-name-link:hover {
-  color: #ef6c00;
-}
-.home-products-grid .sale-badge {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  background: #ff6a00;
-  color: white;
-  padding: 6px 9px;
-  border-radius: 9px;
-  font-size: 12px;
-  font-weight: 700;
-}
-/* Karty muszą pozostać wewnątrz kolumn siatki. */
-.home-products-grid > .product-card {
-  min-width: 0;
-  max-width: 100%;
-  overflow: hidden;
-}
-.home-products-grid .product-image {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  overflow: hidden;
-}
-.home-products-grid .product-image img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
-  object-fit: contain;
-}
-.home-products-grid .product-pricing {
-  min-width: 0;
-}
-.home-products-grid .product-name {
-  overflow-wrap: anywhere;
-}
 .home-products-empty {
   padding: 24px;
   background: #fff7ee;
@@ -360,10 +288,8 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
   }
-  .home-products-grid .product-info {
-    padding: 16px;
-  }
-  .home-benefits {
+
+.home-benefits {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .home-footer__inner {
@@ -376,29 +302,9 @@
   }
 }
 
-/* Bardzo wąskie telefony: dwie kolumny bez przewijania strony w poziomie. */
+/* Bardzo wąskie telefony — odstępy w siatce. Wygląd kart: products.css. */
 @media (max-width: 420px) {
   .home-products-grid {
     gap: 10px;
-  }
-  .home-products-grid .product-image {
-    padding: 8px;
-  }
-  .home-products-grid .product-info {
-    padding: 10px;
-  }
-  .home-products-grid .product-name {
-    font-size: 13px;
-  }
-  .home-products-grid .product-bottom {
-    gap: 6px;
-  }
-  .home-products-grid .product-price,
-  .home-products-grid .sale-price {
-    font-size: 15px;
-  }
-  .home-products-grid .add-to-cart {
-    width: 34px;
-    height: 34px;
   }
 }

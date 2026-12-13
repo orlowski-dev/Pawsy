@@ -24,8 +24,8 @@
                    asp-route-promotions="true">Zobacz promocje</a>
             </div>
             <span class="home-carousel__discount" aria-hidden="true">%</span>
-            <img class="home-carousel__pet home-carousel__pet--cat" src="~/images/banners/kotek-wloczka.png"
-                 alt="Kotek bawiący się pomarańczowym kłębkiem włóczki" loading="lazy" decoding="async" />
+            <img class="home-carousel__pet home-carousel__pet--cat" src="~/images/banners/kotek-wloczka.png" width="848"
+                 height="636" alt="Kotek bawiący się pomarańczowym kłębkiem włóczki" loading="lazy" decoding="async" />
         </article>
 
         <article class="home-carousel__slide home-carousel__slide--walk" id="home-slide-3" aria-label="Slajd 3 z 3"
@@ -38,7 +38,7 @@
                    asp-route-category="pies">Zobacz akcesoria</a>
             </div>
             <img class="home-carousel__pet home-carousel__pet--harness" src="~/images/products/szelki-1.png"
-                 alt="Pomarańczowo-czarne szelki dla psa" loading="lazy" decoding="async" />
+                 width="1536" height="1024" alt="Pomarańczowo-czarne szelki dla psa" loading="lazy" decoding="async" />
         </article>
     </div>
 
@@ -76,7 +76,7 @@
             <div class="home-products-grid home-products">
                 @foreach (var product in Model.Promotions)
                 {
-                    <partial name="_HomeProductCard" model="product" />
+                    <partial name="_ProductCard" model="product" />
                 }
             </div>
         }
