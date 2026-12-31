@@ -1,0 +1,54 @@
+usecase-beta
+direction LR
+
+actor G("Gość")
+actor C("Klient")
+actor A("Administrator")
+
+C --|> G
+A --|> C
+
+systemBoundary "Pawsy - składanie zamówienia"
+    Login("Zaloguj się")
+    Register("Utwórz konto")
+
+    PlaceOrder("Złóż zamówienie")
+    Authenticate("Zweryfikuj uwierzytelnienie")
+    ValidateCart("Zweryfikuj pozycje i ilości")
+    GetPrices("Pobierz aktualne ceny produktów")
+    SaveOrder("Zapisz zamówienie")
+    SaveItems("Zapisz pozycje zamówienia")
+
+    SavePreview("Zapisz podgląd zamówienia w sessionStorage")
+    ClearCart("Opróżnij koszyk")
+    Confirmation("Wyświetl potwierdzenie zamówienia")
+    OrderDetails("Wyświetl szczegóły ostatniego zamówienia")
+    ReadPreview("Odczytaj podgląd z sessionStorage")
+end
+
+G -- Login
+G -- Register
+
+C -- PlaceOrder
+C -- Confirmation
+C -- OrderDetails
+
+PlaceOrder ..> : include Authenticate
+PlaceOrder ..> : include ValidateCart
+PlaceOrder ..> : include GetPrices
+PlaceOrder ..> : include SaveOrder
+
+SaveOrder ..> : include SaveItems
+
+SavePreview ..> : extend PlaceOrder
+ClearCart ..> : extend PlaceOrder
+Confirmation ..> : extend PlaceOrder
+
+Confirmation ..> : include ReadPreview
+OrderDetails ..> : include ReadPreview
+
+note for PlaceOrder "Użytkownik jest zalogowany"
+note for SavePreview "Po pomyślnym zapisie zamówienia"
+note for ClearCart "Po pomyślnym zapisie zamówienia"
+note for Confirmation "Po pomyślnym zapisie zamówienia"
+note for ReadPreview "Wymagana obecność podglądu w pamięci sesji"

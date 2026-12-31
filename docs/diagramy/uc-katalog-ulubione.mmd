@@ -1,0 +1,68 @@
+usecase-beta
+direction LR
+
+actor G("Gość")
+actor C("Klient")
+actor A("Administrator")
+
+C --|> G
+A --|> C
+
+systemBoundary "Pawsy - koszyk i lista ulubionych"
+
+    K("Przeglądaj katalog i kategorie")
+    K1("Filtruj produkty")
+    K2("Sortuj produkty")
+    K3("Wyszukaj produkt")
+    K4("Wyświetl szczegóły produktu")
+    K5("Udostępnij link do produktu")
+
+    F("Przeglądaj ulubione")
+    F1("Dodaj produkt do ulubionych")
+    F2("Usuń produkt z ulubionych")
+    F3("Wyczyść listę ulubionych")
+
+    B("Zarządzaj koszykiem")
+    B1("Dodaj produkt do koszyka")
+    B2("Zmień ilość produktu")
+    B3("Usuń produkt z koszyka")
+    B4("Opróżnij koszyk")
+
+    Z("Złóż zamówienie")
+    Z1("Wprowadź dane kontaktowe")
+    Z2("Wybierz sposób dostawy")
+    Z3("Sprawdź całkowity koszt")
+    Z4("Potwierdź poprawność danych")
+    Z5("Dodaj uwagi")
+
+end
+
+G -- K
+G -- K3
+G -- K4
+G -- K5
+
+K1 ..> : extend K
+K2 ..> : extend K
+
+G -- F
+G -- F1
+G -- F2
+
+F3 ..> : extend F
+
+G -- B
+
+B1 ..> : extend B
+B2 ..> : extend B
+B3 ..> : extend B
+B4 ..> : extend B
+
+G -- Z
+
+Z ..> : include Z1
+Z ..> : include Z2
+Z ..> : include Z3
+Z ..> : include Z4
+Z5 ..> : extend Z
+

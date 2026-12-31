@@ -1,0 +1,36 @@
+usecase-beta
+direction LR
+
+actor G("Gość")
+actor C("Klient")
+actor A("Administrator")
+
+C --|> G
+A --|> C
+
+systemBoundary "Pawsy – koszyk i formularz zamówienia"
+
+    u("Dodaj produkt do koszyka")
+    u1("Przygotuj zamówienie")
+    u2("Sprawdź koszt z dostawą")
+    u3("Podaj dane kontaktowe")
+    u4("Wybierz dostawę lub odbiór osobisty")
+    u5("Podaj adres dostawy")
+    u6("Przeglądaj koszyk")
+    u7("Opróżnij koszyk")
+    u8("Usuń pozycje z koszyka")
+    u9("Zmień ilość sztuk w koszyku")
+end
+
+G --- u
+G -- u1
+
+u1 ..> : include u2
+u1 ..> : include u3
+u1 ..> : include u4
+u5 ..> :extend u4
+
+G --- u6
+u7 ..> :extend u6
+u8 ..> :extend u6
+u9 ..> :extend u6

@@ -1,0 +1,55 @@
+usecase-beta
+direction LR
+
+actor G("Gość")
+actor C("Klient")
+actor A("Administrator")
+
+C --|> G
+A --|> C
+
+systemBoundary "Pawsy - uwierzytelnianie i obsługa konta"
+    Register("Utwórz konto")
+    RegisterData("Wprowadź dane rejestracyjne")
+    ValidateData("Zweryfikuj dane rejestracyjne")
+    CreateAccount("Zapisz konto użytkownika")
+    AutoLogin("Zaloguj automatycznie")
+
+    Login("Zaloguj się")
+    Credentials("Podaj nazwę użytkownika i hasło")
+    VerifyCredentials("Zweryfikuj dane uwierzytelniające")
+    RememberMe("Zapamiętaj logowanie")
+
+    Profile("Wyświetl profil użytkownika")
+    AccountData("Wyświetl dane konta")
+    Authenticate("Zweryfikuj uwierzytelnienie")
+
+    Logout("Wyloguj się")
+    EndSession("Zakończ sesję uwierzytelnienia")
+end
+
+G -- Register
+G -- Login
+
+C -- Profile
+C -- Logout
+
+Register ..> : include RegisterData
+Register ..> : include ValidateData
+Register ..> : include CreateAccount
+
+AutoLogin ..> : extend Register
+
+Login ..> : include Credentials
+Login ..> : include VerifyCredentials
+
+RememberMe ..> : extend Login
+
+Profile ..> : include Authenticate
+Profile ..> : include AccountData
+
+Logout ..> : include EndSession
+
+note for AutoLogin "Po pomyślnym utworzeniu konta"
+note for AccountData "Identyfikator konta, imię i nazwisko, nazwa użytkownika, adres e-mail"
+note for Profile "Wymagane uwierzytelnienie"

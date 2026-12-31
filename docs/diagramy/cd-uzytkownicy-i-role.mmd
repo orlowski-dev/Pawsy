@@ -1,0 +1,30 @@
+classDiagram
+direction TB
+
+class IdentityUser {
+    +string Id
+    +string UserName
+    +string Email
+    +string PasswordHash
+    +bool EmailConfirmed
+}
+
+class AppUser {
+    +string FullName
+}
+
+class IdentityRole {
+    +string Id
+    +string Name
+}
+
+class UserProfileViewModel {
+    +string Id
+    +string FullName
+    +string Username
+    +string Email
+}
+
+IdentityUser <|-- AppUser
+AppUser "0..*" -- "0..*" IdentityRole : przypisanie ról
+AppUser ..> UserProfileViewModel : dane profilu

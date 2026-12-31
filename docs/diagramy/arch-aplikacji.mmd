@@ -1,0 +1,34 @@
+flowchart LR
+    subgraph Browser["Przeglądarka"]
+        UI["Interfejs HTML/CSS"]
+        JS["JavaScript"]
+        LS[("localStorage")]
+        SS[("sessionStorage")]
+
+        UI <--> JS
+        JS <--> LS
+        JS <--> SS
+    end
+
+    subgraph ASP["ASP.NET Core MVC"]
+        Routing["Routing"]
+        Auth["Uwierzytelnianie i autoryzacja"]
+        Controllers["Kontrolery"]
+        Models["Modele i modele widoków"]
+        Views["Widoki Razor"]
+        EF["ApplicationDbContext"]
+
+        Routing --> Auth --> Controllers
+        Controllers <--> Models
+        Controllers --> Views
+        Models --> Views
+        Controllers <--> EF
+    end
+
+    DB[("SQLite – app.db")]
+
+    UI -->|Żądanie HTTP| Routing
+    JS -->|Żądanie POST /Orders| Routing
+    Controllers -->|Odpowiedź JSON| JS
+    Views -->|HTML| UI
+    EF <--> DB

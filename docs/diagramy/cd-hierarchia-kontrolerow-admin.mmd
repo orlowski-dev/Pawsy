@@ -1,0 +1,48 @@
+classDiagram
+direction TB
+
+class Controller
+
+class AdminController {
+    <<abstract>>
+}
+
+class DashboardController {
+    +Index()
+}
+
+class ProductsController {
+    +Index()
+    +Details()
+    +Create()
+    +Edit()
+    +Delete()
+    +DeleteConfirmed()
+}
+
+class ProductCategoriesController {
+    +Index()
+    +Details()
+    +Create()
+    +Edit()
+    +Delete()
+    +DeleteConfirmed()
+}
+
+class ProductSubcategoriesController {
+    +Index()
+    +Details()
+    +Create()
+    +Edit()
+    +Delete()
+    +DeleteConfirmed()
+}
+
+Controller <|-- AdminController
+
+AdminController <|-- DashboardController
+AdminController <|-- ProductsController
+AdminController <|-- ProductCategoriesController
+AdminController <|-- ProductSubcategoriesController
+
+note for AdminController "Area: Admin\nAuthorize: Roles = Admin\nAutoValidateAntiforgeryToken"

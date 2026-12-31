@@ -1,0 +1,33 @@
+classDiagram
+direction TB
+
+class ProductCategory {
+    +Guid Id
+    +string Name
+}
+
+class ProductSubcategory {
+    +Guid Id
+    +string Name
+    +Guid ParentCategoryId
+    +ProductCategory ParentCategory
+}
+
+class Product {
+    +Guid Id
+    +string Name
+    +string? Description
+    +decimal Price
+    +decimal? SalePrice
+    +ProductCategory Category
+    +ProductSubcategory Subcategory
+    +IList~string~ Images
+    +bool OnSale
+}
+
+ProductCategory "1" <-- "0..*" ProductSubcategory : ParentCategory
+ProductCategory "1" <-- "0..*" Product : Category
+ProductSubcategory "1" <-- "0..*" Product : Subcategory
+
+note for Product "Unikatowa nazwa\nOnSale: właściwość obliczeniowa"
+note for ProductCategory "Unikatowa nazwa"

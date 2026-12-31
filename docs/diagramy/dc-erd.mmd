@@ -1,0 +1,43 @@
+flowchart LR
+
+    %% Encje
+    CAT["<b>Kategoria</b><br/>ProductCategory"]
+    SUB["<b>Podkategoria</b><br/>ProductSubcategory"]
+    PROD["<b>Produkt</b><br/>Product"]
+
+    USER["<b>Użytkownik</b><br/>AppUser"]
+    ORDER["<b>Zamówienie</b><br/>Order"]
+    ITEM["<b>Pozycja zamówienia</b><br/>OrderItem"]
+    ROLE["<b>Rola</b><br/>IdentityRole"]
+
+    %% Związki
+    R1{"grupuje"}
+    R2{"grupuje"}
+    R3{"klasyfikuje"}
+    R4{"składa"}
+    R5{"zawiera"}
+    R6{"utrwala<br/>dane"}
+    R7{"posiada<br/>rolę"}
+
+    %% Powiązania utrwalone w bazie danych
+    CAT ---|1| R1 ---|0..N| SUB
+    SUB ---|1| R2 ---|0..N| PROD
+    CAT ---|1| R3 ---|0..N| PROD
+
+    ORDER ---|1| R5 ---|1..N| ITEM
+    USER ---|0..N| R7 ---|0..N| ROLE
+
+    %% Powiązania logiczne bez kluczy obcych
+    USER -.-|1| R4 -.-|0..N| ORDER
+    PROD -.-|1| R6 -.-|0..N| ITEM
+
+    %% Styl encji i związków
+    classDef entity fill:#f3f4f6,stroke:#333,stroke-width:2px,color:#222
+    classDef relation fill:#fff,stroke:#555,stroke-width:1.5px,color:#222
+    classDef logical fill:#fff,stroke:#555,stroke-width:1.5px,stroke-dasharray:6 4,color:#222
+
+    class CAT,SUB,PROD,USER,ORDER,ITEM,ROLE entity
+    class R1,R2,R3,R5,R7 relation
+    class R4,R6 logical
+
+    linkStyle default stroke:#555,stroke-width:1.5px

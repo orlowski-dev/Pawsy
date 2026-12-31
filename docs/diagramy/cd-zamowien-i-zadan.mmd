@@ -1,0 +1,49 @@
+classDiagram
+direction LR
+
+class CreateOrderRequest {
+    +List~CreateOrderItemRequest~ Items
+}
+
+class CreateOrderItemRequest {
+    +Guid ProductId
+    +int Quantity
+}
+
+class Order {
+    +Guid Id
+    +string UserId
+    +DateTime CreatedAt
+    +List~OrderItem~ Items
+}
+
+class OrderItem {
+    +Guid Id
+    +Guid OrderId
+    +string ProductName
+    +decimal UnitPrice
+    +int Quantity
+}
+
+class AppUser {
+    +string FullName
+}
+
+class Product {
+    +Guid Id
+    +string Name
+    +decimal Price
+    +decimal? SalePrice
+}
+
+CreateOrderRequest "1" *-- "0..*" CreateOrderItemRequest
+Order "1" *-- "0..*" OrderItem
+
+CreateOrderRequest ..> Order : dane wejściowe
+CreateOrderItemRequest ..> Product : ProductId
+Product ..> OrderItem : kopia nazwy i ceny
+AppUser ..> Order : UserId
+
+note for CreateOrderRequest "Walidacja: 1–100 wpisów"
+note for CreateOrderItemRequest "ProductId różny od Guid.Empty\nQuantity: 1–100"
+note for Order "CreatedAt w UTC"

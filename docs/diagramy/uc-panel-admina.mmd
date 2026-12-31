@@ -1,0 +1,64 @@
+usecase-beta
+direction LR
+
+actor A("Administrator")
+
+systemBoundary "Pawsy - panel administracyjny"
+    Dashboard("Wyświetl pulpit administracyjny")
+    Authorize("Zweryfikuj rolę Admin")
+
+    ManageProducts("Zarządzaj produktami")
+    ListProducts("Wyświetl listę produktów")
+    ProductDetails("Wyświetl szczegóły produktu")
+    CreateProduct("Dodaj produkt")
+    EditProduct("Edytuj produkt")
+    DeleteProduct("Usuń produkt")
+
+    ManageCategories("Zarządzaj kategoriami")
+    ListCategories("Wyświetl listę kategorii")
+    CategoryDetails("Wyświetl szczegóły kategorii")
+    CreateCategory("Dodaj kategorię")
+    EditCategory("Edytuj kategorię")
+    DeleteCategory("Usuń kategorię")
+
+    ManageSubcategories("Zarządzaj podkategoriami")
+    ListSubcategories("Wyświetl listę podkategorii")
+    SubcategoryDetails("Wyświetl szczegóły podkategorii")
+    CreateSubcategory("Dodaj podkategorię")
+    EditSubcategory("Edytuj podkategorię")
+    DeleteSubcategory("Usuń podkategorię")
+end
+
+A -- Dashboard
+A -- ManageProducts
+A -- ManageCategories
+A -- ManageSubcategories
+
+%% Autoryzacja
+Dashboard ..> : include Authorize
+ManageProducts ..> : include Authorize
+ManageCategories ..> : include Authorize
+ManageSubcategories ..> : include Authorize
+
+%% Zarządzanie produktami
+ManageProducts ..> : include ListProducts
+ProductDetails ..> : extend ManageProducts
+CreateProduct ..> : extend ManageProducts
+EditProduct ..> : extend ManageProducts
+DeleteProduct ..> : extend ManageProducts
+
+%% Zarządzanie kategoriami
+ManageCategories ..> : include ListCategories
+CategoryDetails ..> : extend ManageCategories
+CreateCategory ..> : extend ManageCategories
+EditCategory ..> : extend ManageCategories
+DeleteCategory ..> : extend ManageCategories
+
+%% Zarządzanie podkategoriami
+ManageSubcategories ..> : include ListSubcategories
+SubcategoryDetails ..> : extend ManageSubcategories
+CreateSubcategory ..> : extend ManageSubcategories
+EditSubcategory ..> : extend ManageSubcategories
+DeleteSubcategory ..> : extend ManageSubcategories
+
+note for Authorize "Wymagane uwierzytelnienie i przypisana rola Admin"

@@ -26,6 +26,7 @@
 
     #figure(
       image("images/swpw-logo.png", width: 66%),
+      outlined: false,
     )
 
     #v(3cm)
@@ -46,7 +47,7 @@
 
     #align(right)[
       #text(size: 14pt)[
-        Sylwia Ziółkowska \
+        Sylwia Ziółkowska 58319\
         Patryk Orłowski 57536
       ]
     ]
@@ -80,9 +81,9 @@
 
   set align(left)
 
-  set heading(
-    numbering: "1.1.",
-  )
+  // set heading(
+  //   numbering: "1.1.",
+  // )
 
   title-page(
     title: title,
@@ -97,11 +98,13 @@
       right: 2.5cm,
     ),
 
-    header: text(
-      style: "italic",
-      size: 8pt,
+    header: block(
+      width: 100%,
+      stroke: (bottom: 0.2pt + gray),
+      inset: (bottom: 8pt),
     )[
-      #title
+      #set text(style: "italic", size: 8pt, fill: gray)
+      #align(center, title)
     ],
 
     footer: context {
@@ -110,17 +113,25 @@
 
       let numbering = "Strona " + str(current) + " z " + str(total)
 
-      set text(size: 9pt)
+      set text(size: 9pt, fill: gray)
 
-      if calc.odd(current) {
-        align(right, numbering)
-      } else {
-        align(left, numbering)
-      }
+      block(
+        width: 100%,
+        stroke: (top: 0.2pt + gray),
+        inset: (top: 8pt),
+      )[
+        #if calc.odd(current) {
+          align(right, numbering)
+        } else {
+          align(left, numbering)
+        }
+      ]
     },
   )
 
-  // Headings
+  // Nagłówki
+  // show heading: set text(fill: rgb("#FFA502"))
+
   show heading.where(level: 1): set block(
     above: 28pt,
     below: 20pt,
@@ -136,7 +147,7 @@
     below: 12pt,
   )
 
-  // Figures
+  // Figury
   show figure.caption: it => {
     set text(size: 8pt)
     set par(justify: false)
@@ -145,19 +156,27 @@
     it
   }
 
+  show figure.where(kind: image): it => {
+    show image: img => box(
+      stroke: 0.3pt + gray,
+      radius: 0pt,
+      inset: 0pt,
+      img,
+    )
+    it
+  }
+
   // Nie odrywaj podpisu od rysunku/tabeli.
   show figure.caption: set block(
     sticky: true,
   )
 
-  // Tables
-  show table.cell: it => {
-    set text(size: 10pt)
-    set par(justify: false)
-    set align(left)
-
-    it
-  }
+  // Tabele
+  set table(
+    align: (x, y) => if y == 0 { center } else { left },
+  )
+  show table.cell: set text(size: 10pt)
+  show table.cell: set par(justify: false)
 
   // Pozwala tabelom przechodzić między stronami.
   show figure.where(kind: table): set block(
@@ -170,6 +189,8 @@
   )
 
   // Lists
+  set list(indent: 1.5em, body-indent: 0.5em)
+  set enum(indent: 1.5em, body-indent: 0.5em)
   show list: it => {
     set par(justify: false)
     it
@@ -182,6 +203,18 @@
 
   set quote(block: true)
   show quote: set text(style: "italic")
+
+  // odniesienia do tabel i rysunków tylko po numerach bez opisu
+  set ref(supplement: none)
+
+  // Bloki kodu i inline
+  show raw: set text(font: "Fira Code", size: 11pt)
+  show raw.where(block: true): set block(
+    fill: rgb("#f5f5f5"),
+    width: 100%,
+    inset: 16pt,
+    radius: 10pt,
+  )
 
   outline(
     title: "Spis treści",
@@ -203,6 +236,14 @@
   outline(
     title: [Spis tabel],
     target: figure.where(kind: table),
+    indent: auto,
+  )
+
+  pagebreak()
+
+  outline(
+    title: [Spis bloków kodu],
+    target: figure.where(kind: raw),
     indent: auto,
   )
 }
